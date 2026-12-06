@@ -7,10 +7,6 @@
 <meta name="theme-color" content="#f7f9f8">
 <title>Proficia · Strategie, processen en AI</title>
 <meta name="description" content="Proficia helpt organisaties met strategie, procesoptimalisatie en de verantwoorde inzet van AI. AI waar het kan, de mens waar het moet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600&display=swap">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:title" content="Proficia · Strategie, processen en AI">
 <meta property="og:description" content="Proficia helpt organisaties met strategie, procesoptimalisatie en de verantwoorde inzet van AI. AI waar het kan, de mens waar het moet.">
 <meta property="og:url" content="https://proficia.nl/">
@@ -19,435 +15,363 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://proficia.nl/">
-<script>document.documentElement.classList.add('js')</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="81b0eff4-c27b-486d-beba-0f5c3e738f34" data-domains="proficia.nl"></script>
 <style>
-/* Layout: ingetogen adviespraktijk. Navy openingsband, daarna kop links / inhoud rechts met dunne lijnen; één uitgelichte toepassing; groen alleen als accent. */
-:root{
-  --navy:#0f172a;
-  --green:#10b981;
-  --green-ink:#047857;
-  --bg:#f7f9f8;
-  --band:#ffffff;
-  --fg:#0f172a;
-  --muted:#475467;
-  --line:#e2e8e5;
-  --on-navy:#e9eef4;
-  --on-navy-muted:#a7b4c4;
-  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-body:Calibri, Carlito, "Source Sans 3", "Segoe UI", Arial, sans-serif;
-}
-:root{color-scheme:only light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
-a{color:var(--green-ink);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
-.label{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink)}
+  /* Homepage: één opvallend element, de werkbak die laat zien hoe AI stap voor stap werk overneemt.
+     Kop en voet zijn gelijk aan de rest van de site. */
+  :root {
+    --paper: #F7F9F8;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --ink-2: #475467;
+    --line: #DDE4E0;
+    --tile-line: #C9D3CE;
+    --green: #10B981;
+    --green-ink: #047857;
+    --mint: #DDF5EA;
+    --amber: #F2B544;
 
-/* topbalk */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
-header{background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);color:var(--fg);position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--fg);text-decoration:none;font-weight:700;font-size:1.3rem;letter-spacing:.01em}
-.brand svg{width:32px;height:19px}
-nav{display:flex;align-items:center;gap:24px}
-nav ul{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
-nav a{color:var(--muted);text-decoration:none;font-size:.98rem}
-nav a:hover{color:var(--fg)}
-.lang{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.lang button{font:600 .82rem var(--font-body);letter-spacing:.06em;background:transparent;color:var(--muted);border:0;padding:6px 10px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-@media (max-width:820px){nav ul{display:none}}
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: Calibri, Carlito, "Source Sans 3", "Segoe UI", Arial, sans-serif;
 
-/* opening */
-.intro{background:var(--bg);color:var(--fg);border-bottom:1px solid var(--line)}
-.intro .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;padding-block:92px 84px;align-items:end}
-.intro .wrap > *{min-width:0}
-.intro .label{color:var(--green-ink)}
-.intro h1{color:var(--fg);font-size:clamp(2.4rem, 5vw, 3.8rem);letter-spacing:-.01em;margin:18px 0 22px}
-.intro h1 span{display:block;color:var(--green-ink)}
-.intro h1 span:first-child{color:var(--fg)}
-.intro p.lede{color:var(--muted);font-size:1.22rem;max-width:32em;margin:0 0 34px}
-.actions{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-block;font:600 1rem var(--font-body);padding:13px 22px;border-radius:2px;text-decoration:none;border:1px solid transparent}
-.btn.solid{background:var(--fg);color:var(--bg)}
-.btn.solid:hover{background:var(--green-ink);color:#fff}
-.btn.line{border-color:var(--line);color:var(--fg)}
-.btn.line:hover{border-color:var(--green)}
-.focus{border-left:2px solid var(--green);padding-left:24px}
-.focus h2{font-family:var(--font-body);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink);margin-bottom:14px}
-.focus ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.focus li{color:var(--fg);font-size:1.05rem;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.focus li:last-child{border-bottom:0;padding-bottom:0}
-@media (max-width:860px){.intro .wrap{grid-template-columns:1fr;gap:44px;padding-block:56px}}
+    --section: clamp(72px, 10vw, 136px);
 
-/* secties */
-section{padding-block:84px;border-bottom:1px solid var(--line)}
-.split{display:grid;grid-template-columns:300px 1fr;gap:56px}
-.split > *{min-width:0}
-.split h2{font-size:clamp(1.8rem, 3vw, 2.3rem);margin-top:12px}
-.lead{color:var(--muted);margin:0 0 36px;max-width:38em}
-@media (max-width:860px){.split{grid-template-columns:1fr;gap:16px}section{padding-block:56px}}
+    /* namen die de sitekop gebruikt */
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --muted: var(--ink-2);
+    --font-body: var(--sans);
+    color-scheme: only light;
+  }
 
-.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-.principle{padding-block:22px;border-top:1px solid var(--line)}
-.principle h3{font-size:1.2rem;margin-bottom:6px}
-.principle p{margin:0;color:var(--muted);font-size:1.04rem}
-@media (max-width:640px){.principles{grid-template-columns:1fr}}
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  [id] { scroll-margin-top: 84px; }
 
-.feature{background:var(--band);border-left:3px solid var(--green);padding:32px 34px;margin-bottom:36px}
-.feature .label{margin-bottom:10px}
-.feature h3{font-size:clamp(1.4rem, 2.4vw, 1.75rem);margin-bottom:12px}
-.feature p{margin:0 0 18px;max-width:40em}
-.feature ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}
-.feature li{position:relative;padding-left:22px;font-size:1.04rem}
-.feature li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--green)}
-@media (max-width:640px){.feature{padding:24px 20px}.feature ul{grid-template-columns:1fr}}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.case{border-top:1px solid var(--line);padding-top:18px}
-.case h3{font-size:1.15rem;margin-bottom:8px}
-.case p{margin:0;color:var(--muted);font-size:1.02rem}
-@media (max-width:820px){.cases{grid-template-columns:1fr;gap:20px}}
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
 
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;counter-reset:s}
-.steps li{border-top:2px solid var(--green);padding-top:18px}
-.steps li::before{counter-increment:s;content:attr(data-step) " " counter(s);display:block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink);margin-bottom:8px}
-.steps h3{font-size:1.25rem;margin-bottom:8px}
-.steps p{margin:0;color:var(--muted)}
-@media (max-width:640px){.steps{grid-template-columns:1fr}}
+  h1, h2, h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  p { margin: 0; text-wrap: pretty; }
 
-.profile p{margin:0 0 18px;max-width:38em}
-.profile .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:1rem}
-.profile .meta b{display:block;color:var(--fg);font-weight:600}
-.li-btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--fg);border:1px solid var(--line);padding:11px 18px;border-radius:2px}
-.li-btn:hover{border-color:var(--green)}
-.li-btn svg{width:18px;height:18px;fill:#0a66c2}
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 
-.contact{background:var(--navy);color:var(--on-navy);border-bottom:0}
-.contact .label{color:#6ee7b7}
-.contact h2{color:#fff}
-.contact .lead{color:var(--on-navy-muted)}
-.lines{display:grid;max-width:560px}
-.line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;border-top:1px solid rgba(255,255,255,.12)}
-.line:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
-.line div{min-width:0}
-.line small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
-.line span,.line a.val{font-size:1.2rem;color:#fff;overflow-wrap:anywhere;text-decoration:none}
-.line a.val:hover{text-decoration:underline}
-.copy{flex:none;font:600 .85rem var(--font-body);padding:7px 14px;border-radius:2px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
-.copy:hover{border-color:#fff}
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip { position: absolute; left: 12px; top: -48px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 20; text-decoration: none; }
+  .skip:focus { top: 12px; }
 
-footer{background:#0a1020;color:#8796a8;font-size:.92rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:24px}
+  /* Sitekop, gelijk aan de andere pagina's */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  header { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); color: var(--fg); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font-weight: 700; font-size: 1.3rem; letter-spacing: .01em; }
+  .brand svg { width: 32px; height: 19px; }
+  header nav { display: flex; align-items: center; gap: 24px; }
+  header nav ul { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  header nav a { color: var(--muted); text-decoration: none; font-size: .98rem; }
+  header nav a:hover { color: var(--fg); }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .lang button { font: 600 .82rem var(--font-body); letter-spacing: .06em; background: transparent; color: var(--muted); border: 0; padding: 6px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .qs-link { border: 1px solid var(--green); color: var(--green-ink) !important; padding: 7px 12px; border-radius: 2px; font-weight: 600; }
+  .qs-link:hover { background: var(--green); color: #052e22 !important; }
+  .menu-btn { display: none; background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 7px 10px; font: 600 .9rem var(--font-body); color: var(--fg); cursor: pointer; }
+  @media (max-width: 820px) {
+    header nav ul { display: none; }
+    .menu-btn { display: inline-block; }
+    header nav ul.open { display: flex; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px max(20px, env(safe-area-inset-left, 0px)) 16px; }
+    header nav ul.open li a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    header nav ul.open .qs-link { margin-top: 12px; text-align: center; border-bottom: 1px solid var(--green); }
+    header .bar { position: relative; }
+  }
 
-.focus li b{display:block;color:var(--fg);font-weight:600}
-.focus li span{color:var(--muted);font-size:.98rem}
-.case-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
-.case-big div{min-width:0}
-.case-big h4{margin:0 0 6px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink)}
-.case-big p{margin:0;font-size:1.02rem;color:var(--fg)}
-@media (max-width:720px){.case-big{grid-template-columns:1fr;gap:16px}}
-.portrait{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin-top:28px;border:3px solid var(--band);box-shadow:0 0 0 1px var(--line)}
-.quote{font-family:var(--font-display);font-size:1.3rem;line-height:1.45;border-left:3px solid var(--green);padding-left:22px;margin:0 0 26px;max-width:34em}
+  /* Knoppen en links */
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+    padding: 15px 24px;
+    border-radius: 6px;
+    transition: background-color .15s ease;
+  }
+  .btn:hover { background: var(--green-ink); }
 
-/* diensten */
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-.svc > div{padding-block:24px;border-top:1px solid var(--line);min-width:0}
-.svc h3{font-size:1.25rem;margin-bottom:8px}
-.svc p{margin:0;color:var(--muted);font-size:1.04rem}
-.note{margin-top:28px;padding:16px 20px;border:1px solid var(--line);background:var(--band);font-size:1.02rem}
-.note b{color:var(--green-ink)}
-@media (max-width:640px){.svc{grid-template-columns:1fr}}
+  .link {
+    color: var(--green-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link:hover { text-decoration-thickness: 2px; }
 
-/* fundament: lagen */
-.stack{display:grid;gap:6px;margin:6px 0 26px}
-.layer{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;padding:16px 22px;border:1px solid var(--line);background:var(--band)}
-.layer > *{min-width:0}
-.layer h3{font-size:1.12rem}
-.layer p{margin:0;color:var(--muted);font-size:1rem}
-.layer.top{margin-inline:28px}
-.layer.mid{margin-inline:14px}
-.layer.data{border-color:color-mix(in srgb, var(--green) 45%, var(--line));background:color-mix(in srgb, var(--green) 9%, var(--band))}
-.layer.base{background:var(--navy);border-color:var(--navy)}
-.layer.base h3{color:#fff}
-.layer.base p{color:#b9c6d4}
-.stack-cap{display:flex;justify-content:space-between;gap:16px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:720px){.layer{grid-template-columns:1fr;gap:4px}.layer.top,.layer.mid{margin-inline:0}}
-.steps-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
-.steps-out div{border-top:2px solid var(--green);padding-top:12px;min-width:0}
-.steps-out b{display:block;margin-bottom:4px}
-.after-steps{margin:22px 0 0;color:var(--muted)}
-.steps-out span{color:var(--muted);font-size:1rem}
-@media (max-width:720px){.steps-out{grid-template-columns:1fr}}
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  .fine { font-size: .9375rem; color: var(--ink-2); }
 
-/* training */
-.tr-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--band);margin:4px 0 28px}
-.tr-facts div{padding:16px 20px;min-width:0}
-.tr-facts div + div{border-left:1px solid var(--line)}
-.tr-facts b{display:block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink);margin-bottom:4px}
-.tr-facts span{font-size:1.04rem}
-@media (max-width:640px){.tr-facts{grid-template-columns:1fr}.tr-facts div + div{border-left:0;border-top:1px solid var(--line)}}
-.agenda{list-style:none;margin:0 0 28px;padding:0;counter-reset:ag}
-.agenda li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);counter-increment:ag}
-.agenda li::before{content:counter(ag,decimal-leading-zero);font-family:var(--font-display);font-size:1.1rem;color:var(--green-ink)}
-.agenda b{display:block}
-.agenda span{color:var(--muted);font-size:1rem}
-.tr-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:26px}
-.tr-variants > div{border:1px solid var(--line);padding:18px 20px;background:var(--band);min-width:0}
-.tr-variants h3{font-size:1.15rem;margin-bottom:6px}
-.tr-variants p{margin:0 0 10px;color:var(--muted);font-size:1rem}
-.tr-variants .price{margin:0;color:var(--fg);font-weight:600}
-@media (max-width:640px){.tr-variants{grid-template-columns:1fr}}
+  /* Hero */
+  .hero { padding-top: clamp(48px, 8vw, 104px); padding-bottom: clamp(40px, 5vw, 64px); }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.6vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -.018em;
+  }
+  .hero h1 .line { display: block; padding-left: .64em; text-indent: -.64em; }
+  /* De twee blokjes zijn ook de legenda van de werkbak: groen is AI, amber is een mens. */
+  .hero h1 .line::before {
+    content: "";
+    display: inline-block;
+    width: .34em; height: .34em;
+    margin-right: .3em;
+    vertical-align: .1em;
+    border-radius: .06em;
+    background: var(--green);
+  }
+  .hero h1 .line-mens::before { background: var(--amber); }
 
-/* compliance */
-.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 48px;list-style:none;margin:0;padding:0}
-.comp li{border-top:1px solid var(--line);padding-top:14px}
-.comp b{display:block;margin-bottom:4px}
-.comp span{color:var(--muted);font-size:1.02rem}
-@media (max-width:640px){.comp{grid-template-columns:1fr}}
+  .hero-body {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) auto;
+    align-items: end;
+    gap: 28px 56px;
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+  .lead { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.55; color: var(--ink); }
+  .hero-cta { display: grid; gap: 12px; justify-items: start; }
+  @media (max-width: 900px) { .hero-body { grid-template-columns: 1fr; } }
 
-/* formulier */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px}
-@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
-form{display:grid;gap:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:520px){.row2{grid-template-columns:1fr}}
-label{display:grid;gap:6px;font-size:.85rem;font-weight:600;letter-spacing:.04em;color:#cfd8e3}
-input,textarea,select{font:1rem var(--font-body);color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:2px;padding:11px 12px;width:100%}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
-textarea{min-height:130px;resize:vertical}
-select option{color:#0f172a}
-.hp{position:absolute;left:-9999px}
-.consent{font-size:.88rem;color:var(--on-navy-muted);font-weight:400;letter-spacing:0}
-.consent a{color:#6ee7b7}
-.submit{justify-self:start;font:600 1rem var(--font-body);padding:13px 22px;border-radius:2px;border:0;background:var(--green);color:#052e22;cursor:pointer}
-.submit:hover{background:#34d399}
-.submit[disabled]{opacity:.6;cursor:wait}
-.status{font-size:1rem;min-height:1.4em;margin:0}
-.status.ok{color:#6ee7b7}
-.status.err{color:#fca5a5}
-.book{display:inline-block;margin:0 0 22px;font:600 1rem var(--font-body);padding:12px 20px;border-radius:2px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none}
-.book:hover{border-color:#fff}
-.book[hidden]{display:none}
-footer a{color:#8796a8}
+  /* Werkbak */
+  .werkbak {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(18px, 3vw, 32px);
+  }
+  .wb-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 20px 40px;
+    margin-bottom: 24px;
+  }
+  .wb-head h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; }
+  .wb-head p { margin-top: 8px; color: var(--ink-2); max-width: 46ch; font-size: 1.0625rem; }
 
-/* navigatie */
-nav a[aria-current="page"]{color:var(--fg);font-weight:600}
-.qs-link{border:1px solid var(--green);color:var(--green-ink)!important;padding:7px 12px;border-radius:2px;font-weight:600}
-.qs-link:hover{background:var(--green);color:#052e22!important}
-.menu-btn{display:none;background:transparent;border:1px solid var(--line);border-radius:2px;padding:7px 10px;font:600 .9rem var(--font-body);color:var(--fg);cursor:pointer}
-@media (max-width:820px){
-  .menu-btn{display:inline-block}
-  nav ul.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(20px, env(safe-area-inset-left, 0px)) 16px}
-  nav ul.open li a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-  nav ul.open .qs-link{margin-top:12px;text-align:center;border-bottom:1px solid var(--green)}
-  header .bar{position:relative}
-}
-/* subpagina-kop */
-.page-hero{border-bottom:1px solid var(--line)}
-.page-hero .wrap{padding-block:72px 56px}
-.page-hero h1{font-size:clamp(2.1rem, 4.4vw, 3.2rem);margin:14px 0 16px;max-width:18em}
-.page-hero p{color:var(--muted);font-size:1.18rem;max-width:36em;margin:0}
-@media (max-width:860px){.page-hero .wrap{padding-block:48px 40px}}
-/* teasers home */
-.teasers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.teaser{display:block;border:1px solid var(--line);background:var(--band);padding:22px 24px;text-decoration:none;color:var(--fg);transition:border-color .2s, transform .2s, box-shadow .2s;min-width:0}
-.teaser h3{font-size:1.2rem;margin-bottom:6px}
-.teaser p{margin:0 0 12px;color:var(--muted);font-size:1.02rem}
-.teaser .more{font-weight:600;color:var(--green-ink);font-size:.95rem}
-.teaser:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 24px -16px rgba(15,23,42,.35)}
-@media (max-width:640px){.teasers{grid-template-columns:1fr}}
-.band{background:var(--navy);color:var(--on-navy);border-bottom:0}
-.band .wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-.band h2{color:#fff;font-size:clamp(1.6rem, 3vw, 2.1rem);margin-bottom:8px}
-.band p{color:var(--on-navy-muted);margin:0;max-width:36em}
-.band .btn.solid{background:var(--green);color:#052e22}
-.band .btn.solid:hover{background:#34d399}
-.band .btn.line{border-color:rgba(255,255,255,.35);color:#fff}
-.band .actions{display:flex;flex-wrap:wrap;gap:12px}
-@media (max-width:760px){.band .wrap{grid-template-columns:1fr}}
-.textlink{font-weight:600;color:var(--green-ink);text-decoration:none}
-.textlink:hover{text-decoration:underline}
-/* interactief fundament */
-.layer{cursor:pointer;transition:border-color .2s, box-shadow .2s, transform .2s;position:relative}
-.layer:hover{border-color:var(--green)}
-.layer:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.layer[aria-expanded="true"]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
-.layer.base[aria-expanded="true"]{box-shadow:0 0 0 2px var(--green)}
-.layer .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--muted);transition:transform .2s}
-.layer.base .chev{color:#b9c6d4}
-.layer[aria-expanded="true"] .chev{transform:translateY(-50%) rotate(180deg)}
-.layer{padding-right:40px}
-.layer-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--band);padding:20px 24px;margin:-2px 0 8px}
-.layer-panel[hidden]{display:none}
-.layer-panel h4{margin:0 0 6px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink)}
-.layer-panel p{margin:0;font-size:1.02rem}
-@media (max-width:640px){.layer-panel{grid-template-columns:1fr}}
-.hint{font-size:.95rem;color:var(--green-ink);margin:-18px 0 22px}
-/* tijdlijn werkwijze */
-.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:8px 0 0;padding:34px 0 0}
-.timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
-.timeline .prog{position:absolute;left:0;top:9px;height:2px;width:0;background:var(--green);transition:width .9s ease}
-.timeline li{position:relative;min-width:0}
-.timeline li::before{content:"";position:absolute;top:-32px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .4s, background .4s}
-.timeline li.on::before{border-color:var(--green);background:var(--green)}
-.timeline small{display:block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink);margin-bottom:6px}
-.timeline h3{font-size:1.2rem;margin-bottom:6px}
-.timeline p{margin:0;color:var(--muted);font-size:1.02rem}
-@media (max-width:760px){
-  .timeline{grid-template-columns:1fr;padding:0 0 0 34px;gap:28px}
-  .timeline::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}
-  .timeline .prog{left:7px;top:0;width:2px!important;height:0;transition:height .9s ease}
-  .timeline li::before{left:-34px;top:2px}
-}
-/* animaties */
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
-.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){
-  .js .reveal{opacity:1;transform:none;transition:none}
-  .teaser,.layer,.timeline .prog,.qs-bar i{transition:none!important}
-}
-/* quickscan */
-.qs{max-width:760px}
-.qs-progress{height:4px;background:var(--line);margin-bottom:28px}
-.qs-progress i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
-.qs-count{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink);margin:0 0 8px}
-.qs h2{font-size:clamp(1.4rem, 2.6vw, 1.8rem);margin-bottom:6px}
-.qs .layer-tag{color:var(--muted);margin:0 0 22px}
-.qs-opts{display:grid;gap:10px;margin-bottom:24px}
-.qs-opts button{text-align:left;font:1.04rem var(--font-body);color:var(--fg);background:var(--band);border:1px solid var(--line);border-radius:2px;padding:14px 18px;cursor:pointer;transition:border-color .15s}
-.qs-opts button:hover{border-color:var(--green)}
-.qs-opts button[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 3px 0 0 var(--green)}
-.qs-nav{display:flex;gap:12px;align-items:center}
-.qs-nav button{font:600 1rem var(--font-body);padding:11px 18px;border-radius:2px;cursor:pointer}
-.qs-back{background:transparent;border:1px solid var(--line);color:var(--fg)}
-.qs-back[disabled]{opacity:.4;cursor:default}
-.qs-result h2{margin-bottom:10px}
-.qs-level{font-family:var(--font-display);font-size:1.5rem;color:var(--green-ink);margin:0 0 6px}
-.qs-bars{display:grid;gap:6px;margin:26px 0}
-.qs-bar{display:grid;grid-template-columns:230px 1fr 52px;gap:16px;align-items:center;padding:12px 16px;border:1px solid var(--line);background:var(--band)}
-.qs-bar b{font-size:1rem}
-.qs-bar span.track{height:8px;background:var(--line);position:relative}
-.qs-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width .8s ease}
-.qs-bar em{font-style:normal;font-weight:600;text-align:right}
-.qs-bar.base{background:var(--navy);border-color:var(--navy)}
-.qs-bar.base b,.qs-bar.base em{color:#fff}
-.qs-bar.base span.track{background:rgba(255,255,255,.2)}
-@media (max-width:560px){.qs-bar{grid-template-columns:1fr 44px}.qs-bar span.track{grid-column:1 / -1;grid-row:2}}
-.qs-advice{background:var(--band);border-left:3px solid var(--green);padding:20px 24px;margin-bottom:26px}
-.qs-advice h3{font-size:1.15rem;margin-bottom:6px}
-.qs-advice p{margin:0}
-.qs-note{font-size:.92rem;color:var(--muted);margin-top:18px}
+  .phases { min-width: 0; display: inline-flex; border: 1px solid var(--tile-line); border-radius: 9px; padding: 3px; margin: 0; gap: 3px; background: var(--paper); }
+  .phases legend { padding: 0; }
+  .phases label { position: relative; }
+  .phases input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .phases label > span {
+    display: block;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .phases label i { font-style: normal; }
+  .phases label b { font-weight: 600; color: var(--green-ink); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .phases input:hover + span { color: var(--ink); }
+  .phases input:checked + span { background: var(--ink); color: #fff; }
+  .phases input:checked + span b { color: var(--green); }
+  .phases input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
 
-/* nieuwe homepage */
-.intro .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
-.intro .actions{align-items:center;gap:22px}
-@media (max-width:860px){.intro .wrap{grid-template-columns:1fr}}
-.duo .h2 + .textlink{display:inline-block;margin-top:16px}
-.hero-note{margin:18px 0 0;color:var(--muted);font-size:1rem;max-width:34em}
-.hq{display:grid;gap:14px;background:var(--band);border:1px solid var(--line);border-radius:6px;padding:28px;text-decoration:none;color:var(--fg);box-shadow:0 20px 40px -26px rgba(15,23,42,.3);transition:border-color .2s}
-.hq:hover{border-color:var(--green)}
-.hq-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
-.hq-top h2{font-size:1.3rem}
-.hq-top span{font-size:.9rem;color:var(--muted)}
-.hq-row{display:grid;gap:6px;font-size:1rem}
-.hq-row div{display:flex;justify-content:space-between;gap:12px}
-.hq-row i{display:block;height:8px;background:var(--line);border-radius:4px}
-.hq-row u{display:block;height:8px;background:var(--green);border-radius:4px}
-.hq p{margin:4px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
-section.white{background:var(--band)}
-section.mintband{background:#ecfdf5;border-bottom-color:#a7f3d0}
-.h2{font-size:clamp(1.8rem, 3.2vw, 2.5rem);margin:12px 0 0;max-width:22em}
-.wrap > .h2 + .lead{margin-top:14px}
-.duo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
-.duo .lead{margin-top:14px}
-.duo .big p{font-size:1.2rem;margin:0 0 16px}
-.duo .big p:last-child{margin:0}
-@media (max-width:860px){.duo{grid-template-columns:1fr;gap:20px}}
-.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
-.pc{border-radius:6px;padding:36px;display:grid;gap:16px;align-content:start}
-.pc h3{font-size:1.7rem}
-.pc p{margin:0}
-.pc.dark{background:var(--navy);color:var(--on-navy)}
-.pc.dark h3{color:#fff}
-.pc.dark .label{color:#6ee7b7}
-.pc.mint{background:#ecfdf5}
-.pc-r{display:grid;gap:4px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}
-.pc.mint .pc-r{border-top-color:#a7f3d0}
-.pc.dark .pc-r b{color:#fff}
-@media (max-width:760px){.cards2{grid-template-columns:1fr}.pc{padding:26px 22px}}
-.svc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--fg)}
-.svc4 a{display:block;padding:26px 0;text-decoration:none;color:var(--fg);min-width:0}
-.svc4 small{font-family:var(--font-display);font-size:1rem;color:var(--green-ink)}
-.svc4 h3{font-family:var(--font-body);font-size:1.2rem;margin:8px 0}
-.svc4 p{margin:0;color:var(--muted);font-size:1.02rem}
-.svc4 a:hover h3{color:var(--green-ink)}
-@media (max-width:860px){.svc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.svc4{grid-template-columns:1fr}.svc4 a{border-bottom:1px solid var(--line)}}
-.pyr{display:grid;gap:8px;font-weight:600;text-align:center}
-.pyr div{padding:15px 18px;border-radius:5px}
-.pyr .p5{margin-inline:18%;background:var(--navy);color:#fff}
-.pyr .p4{margin-inline:13.5%;background:var(--green-ink);color:#fff}
-.pyr .p3{margin-inline:9%;background:#a7f3d0}
-.pyr .p2{margin-inline:4.5%;background:#d1fae5}
-.pyr .p1{background:#ecfdf5;border:1px solid #a7f3d0}
-@media (max-width:520px){.pyr div{margin-inline:0!important}}
-.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.oc{background:var(--band);border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.oc.rec{border:2px solid var(--green-ink);padding:25px}
-.oc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.oc h3{font-family:var(--font-body);font-size:1.2rem}
-.oc em{font-style:normal;font-size:.8rem;font-weight:600;background:var(--green-ink);color:#fff;padding:3px 10px;border-radius:999px}
-.oc .pr b{display:block;font-family:var(--font-display);font-size:1.9rem;line-height:1.1}
-.oc .pr small{color:var(--muted);font-size:.92rem}
-.oc p{margin:0;color:var(--muted);font-size:1.02rem}
-.oc .btn{margin-top:auto;text-align:center}
-.oc .btn.line{border-color:var(--fg)}
-@media (max-width:980px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.offer{grid-template-columns:1fr}}
+  .tiles {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tile {
+    display: flex; flex-direction: column;
+    min-height: 96px;
+    padding: 10px 12px 11px;
+    border: 1px solid var(--tile-line);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: .9375rem;
+    line-height: 1.3;
+    transition: background-color .4s ease, border-color .4s ease;
+    transition-delay: calc(var(--i) * 26ms);
+  }
+  .t-type { font-weight: 600; overflow-wrap: anywhere; }
+  .t-id { color: var(--ink-2); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .t-state { margin-top: auto; padding-top: 10px; font-size: .875rem; font-weight: 600; }
+  .t-state > span { display: none; }
+  [data-phase="1"] .s1,
+  [data-phase="2"] .s2,
+  [data-phase="3"] .tile:not(.x) .s3,
+  [data-phase="3"] .tile.x .s3x { display: inline; }
 
-/* animatie: AI die meeloopt */
-.fw-box{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px;margin:8px 0 32px}
-.fw-box svg{display:block;width:100%;height:auto;font-family:var(--font-body)}
-.fw-dot{offset-rotate:0deg;animation:fw-run 6s linear infinite}
-.fw-s{offset-path:path("M40,110 L960,110")}
-.fw-d{offset-path:path("M40,110 L340,110 C420,110 420,214 500,214 C580,214 580,110 660,110 L960,110");animation:fw-run 6s linear infinite, fw-tint 6s linear infinite}
-@keyframes fw-run{from{offset-distance:0%}to{offset-distance:100%}}
-@keyframes fw-tint{0%,47%{fill:#0f172a}54%,100%{fill:#10b981}}
-.fw-ph1{animation:fw-ph1 15s linear infinite}.fw-ph2{animation:fw-ph2 15s linear infinite}.fw-ph3{animation:fw-ph3 15s linear infinite}.fw-ph12{animation:fw-ph12 15s linear infinite}.fw-ph23{animation:fw-ph23 15s linear infinite}
-@keyframes fw-ph1{0%,30%{opacity:1}33.3%,97%{opacity:0}100%{opacity:1}}
-@keyframes fw-ph2{0%,30%{opacity:0}33.3%,63%{opacity:1}66.6%,100%{opacity:0}}
-@keyframes fw-ph3{0%,63%{opacity:0}66.6%,97%{opacity:1}100%{opacity:0}}
-@keyframes fw-ph12{0%,63%{opacity:1}66.6%,97%{opacity:0}100%{opacity:1}}
-@keyframes fw-ph23{0%,30%{opacity:0}33.3%,97%{opacity:1}100%{opacity:0}}
-.fw-wheel{transform-box:fill-box;transform-origin:center;animation:fw-spin 15s linear infinite}
-@keyframes fw-spin{0%{transform:rotate(0deg)}33.33%{transform:rotate(120deg)}66.66%{transform:rotate(360deg)}100%{transform:rotate(1080deg)}}
-.fw-bar{transform-box:fill-box;transform-origin:left center;animation:fw-bar 15s linear infinite}
-@keyframes fw-bar{0%,30%{transform:scaleX(1)}36%,63%{transform:scaleX(.55)}69%,97%{transform:scaleX(.18)}100%{transform:scaleX(1)}}
-.fw-caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.fw-caps > div{border-top:2px solid var(--fg);padding-top:14px;min-width:0}
-.fw-caps small{font-family:var(--font-display);font-size:1rem;color:var(--green-ink)}
-.fw-caps h3{font-family:var(--font-body);font-size:1.2rem;margin:6px 0}
-.fw-caps p{margin:0;color:var(--muted);font-size:1.02rem}
-.fw-cap1{animation:fw-c1 15s linear infinite}.fw-cap2{animation:fw-c2 15s linear infinite}.fw-cap3{animation:fw-c3 15s linear infinite}
-@keyframes fw-c1{0%,30%{opacity:1}33.3%,97%{opacity:.5}100%{opacity:1}}
-@keyframes fw-c2{0%,30%{opacity:.5}33.3%,63%{opacity:1}66.6%,100%{opacity:.5}}
-@keyframes fw-c3{0%,63%{opacity:.5}66.6%,97%{opacity:1}100%{opacity:.5}}
-@media (max-width:760px){.fw-caps{grid-template-columns:1fr}.fw-box{padding:12px}}
-@media (prefers-reduced-motion: reduce){
-  .fw-dot,.fw-wheel,.fw-bar,.fw-ph1,.fw-ph2,.fw-ph3,.fw-ph12,.fw-ph23,.fw-cap1,.fw-cap2,.fw-cap3{animation:none!important}
-  .fw-ph1,.fw-ph2,.fw-ph12{opacity:0}
-  .fw-d{fill:#10b981}
-  .fw-bar{transform:scaleX(.18)}
-}
+  [data-phase="1"] .t-state { color: var(--ink-2); }
+  [data-phase="2"] .tile { background: var(--mint); border-style: dashed; border-color: var(--green-ink); }
+  [data-phase="2"] .t-state { color: var(--green-ink); }
+  [data-phase="3"] .tile { background: var(--green); border-color: var(--green); }
+  [data-phase="3"] .tile .t-id { color: var(--ink); }
+  [data-phase="3"] .tile.x { background: var(--amber); border-color: var(--amber); }
+
+  @media (max-width: 960px) {
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tile:nth-child(n+17) { display: none; }
+  }
+  @media (max-width: 540px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile:nth-child(n+9) { display: none; }
+    .tile { min-height: 88px; }
+    .phases { display: flex; width: 100%; }
+    .phases label { flex: 1; }
+    .phases label > span { padding: 7px 4px 8px; text-align: center; font-size: .9375rem; white-space: normal; line-height: 1.25; }
+    .phases label b { display: block; margin: 0; }
+  }
+
+  .wb-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 48px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .wb-foot h3 { font-size: 1.375rem; line-height: 1.25; }
+  .wb-foot .phase-desc { margin-top: 6px; color: var(--ink-2); max-width: 52ch; }
+  .wb-foot .count { font-weight: 600; align-self: start; max-width: 40ch; }
+  @media (max-width: 760px) { .wb-foot { grid-template-columns: 1fr; } }
+
+  .note { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .phases label > span, .btn { transition: none; }
+  }
+
+  /* Secties */
+  main { padding-bottom: var(--section); }
+  .section { padding-top: var(--section); }
+  .section > h2, .section-head h2, .split h2 {
+    font-size: clamp(2rem, 3.4vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -.01em;
+  }
+  .section-head p { margin-top: 14px; color: var(--ink-2); max-width: 52ch; }
+
+  /* Praktijkvoorbeelden */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(32px, 6vw, 80px);
+    margin-top: clamp(32px, 4vw, 48px);
+  }
+  .case .sector { color: var(--ink-2); font-size: 1rem; }
+  .case h3 { font-size: 1.625rem; line-height: 1.2; margin-top: 6px; }
+  .case > p:not(.sector) { margin-top: 14px; max-width: 58ch; }
+  .case .result {
+    margin-top: 20px;
+    padding-left: 16px;
+    border-left: 3px solid var(--green);
+  }
+  .case .result strong { display: block; font-weight: 600; }
+  @media (max-width: 760px) { .cases { grid-template-columns: 1fr; } }
+
+  /* Kop links, inhoud rechts */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  .split .intro p { margin-top: 14px; color: var(--ink-2); max-width: 44ch; }
+  .split .intro p + p { margin-top: 18px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+  .services {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 48px;
+  }
+  .services dt { font-family: var(--serif); font-weight: 600; font-size: 1.375rem; line-height: 1.25; }
+  .services dd { margin: 8px 0 0; color: var(--ink-2); }
+  @media (max-width: 540px) { .services { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* Aanbod en prijzen */
+  .prices { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .prices li {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+    gap: 12px 40px;
+    align-items: baseline;
+    padding-block: 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .prices h3 { font-size: 1.375rem; line-height: 1.25; }
+  .prices .p-desc { margin-top: 6px; color: var(--ink-2); max-width: 52ch; }
+  .prices .amount { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.375rem; font-variant-numeric: lining-nums; }
+  .prices .cond { display: block; font-size: .9375rem; color: var(--ink-2); }
+  .prices .link { justify-self: end; text-align: right; }
+  @media (max-width: 760px) {
+    .prices li { grid-template-columns: 1fr; }
+    .prices .link { justify-self: start; text-align: left; }
+  }
+
+  /* Over */
+  .about-body p { max-width: 60ch; }
+  .about-body p + p { margin-top: 18px; }
+  .about-body .lead { font-family: var(--serif); font-weight: 500; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.4; }
+  .about-body .more { margin-top: 24px; }
+
+  /* Afsluiting */
+  .closing {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px clamp(32px, 6vw, 88px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(28px, 5vw, 56px);
+  }
+  .closing h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -.012em; }
+  .closing .closing-text { margin-top: 16px; max-width: 46ch; color: var(--ink-2); }
+  .closing .actions { margin-top: 28px; }
+  .layers h3 { font-size: 1.25rem; line-height: 1.3; }
+  .layers ol { list-style: none; margin: 14px 0 0; padding: 0; }
+  .layers li { padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .layers li:first-child { border-top: 1px solid var(--line); }
+  .layers .fine { margin-top: 14px; }
+  @media (max-width: 900px) { .closing { grid-template-columns: 1fr; } }
+
+  /* Sitevoet, gelijk aan de andere pagina's */
+  footer { background: #0a1020; color: #8796a8; font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 24px; }
+  footer a { color: #8796a8; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i="skip">Naar de inhoud</a>
 
 <header>
   <div class="wrap bar">
@@ -473,147 +397,172 @@ section.mintband{background:#ecfdf5;border-bottom-color:#a7f3d0}
   </div>
 </header>
 
-<main id="top">
-  <div class="intro">
-    <div class="wrap">
-      <div>
-        <div class="label" data-i="n-eyebrow">Strategie, processen en AI</div>
-        <h1><span data-i="h1a">AI waar het kan.</span><span data-i="h1b">De mens waar het moet.</span></h1>
-        <p class="lede" data-i="n-lede">Proficia helpt organisaties om AI en procesverbetering zo in te richten dat het werk aantoonbaar sneller en beter verloopt. Van strategie tot een oplossing die in de praktijk draait, binnen de Europese regelgeving.</p>
+<main id="main">
+  <section class="hero wrap">
+    <h1>
+      <span class="line line-ai" data-i="h1a">AI waar het kan.</span>
+      <span class="line line-mens" data-i="h1b">De mens waar het moet.</span>
+    </h1>
+    <div class="hero-body">
+      <p class="lead" data-i="lede">Proficia richt AI en procesverbetering zo in dat het werk aantoonbaar sneller en beter loopt. Stap voor stap, naast je huidige werkwijze en binnen de Europese regelgeving.</p>
+      <div class="hero-cta">
         <div class="actions">
-          <a class="btn solid" href="quickscan.html" data-umami-event="CTA: quickscan" data-i="cta3">Doe de AI-quickscan</a>
-          <a class="textlink" href="over.html#contact" data-umami-event="CTA: kennismaking" data-i="n-cta2">Of plan een kennismaking</a>
+          <a class="btn" href="over.html#contact" data-umami-event="CTA: kennismaking" data-i="cta">Plan een kennismaking</a>
+          <a class="link" href="quickscan.html" data-umami-event="CTA: quickscan" data-i="qs">Doe de AI-quickscan</a>
         </div>
-        <p class="hero-note" data-i="n-note">Acht vragen, direct inzicht per laag. Kosteloos, en je antwoorden blijven in je eigen browser.</p>
-      </div>
-      <a class="hq" href="quickscan.html" data-umami-event="CTA: quickscan voorbeeld">
-        <div class="hq-top"><h2 data-i="n-qs-h">Jouw uitslag per laag</h2><span data-i="n-qs-ex">Voorbeeld</span></div>
-        <div class="hq-row"><div><span data-i="l5h">Mensen en resultaat</span><b data-i="n-lv1">Op weg</b></div><i><u style="width:55%"></u></i></div>
-        <div class="hq-row"><div><span data-i="l4h">AI en automatisering</span><b data-i="n-lv2">Begin</b></div><i><u style="width:30%"></u></i></div>
-        <div class="hq-row"><div><span data-i="l3h">Processen</span><b data-i="n-lv3">Sterk</b></div><i><u style="width:80%"></u></i></div>
-        <div class="hq-row"><div><span data-i="l2h">Data en kennis</span><b data-i="n-lv1">Op weg</b></div><i><u style="width:50%"></u></i></div>
-        <div class="hq-row"><div><span data-i="l1h">Governance, compliance en security</span><b data-i="n-lv2">Begin</b></div><i><u style="width:25%"></u></i></div>
-        <p data-i="n-qs-f">De uitslag laat zien waar je organisatie staat en welke laag als eerste aandacht vraagt.</p>
-      </a>
-    </div>
-  </div>
-
-  <section id="zo-werkt-het" class="white">
-    <div class="wrap reveal">
-      <div class="label" data-i="fw-l">Zo werkt het</div><h2 class="h2" data-i="fw-h">AI die meeloopt met je operatie</h2>
-      <p class="lead" data-i="fw-p">Het dagelijkse werk loopt gewoon door. Op de achtergrond neemt AI stap voor stap het routinewerk over, pas als het aantoonbaar klopt.</p>
-      <div class="fw-box">
-      <svg viewBox="0 0 1000 380" role="img" aria-label="Animatie: het dagelijkse werk stroomt door, terwijl AI op de achtergrond meedraait en steeds meer routinewerk overneemt.">
-        <text x="40" y="76" font-size="17" font-weight="600" fill="#0f172a" data-i="fw-t1">Het dagelijkse werk loopt door</text>
-        <rect x="26" y="96" width="948" height="28" rx="14" fill="#ecfdf5" stroke="#a7f3d0"></rect>
-        <text x="40" y="150" font-size="14" fill="#334155" data-i="fw-in">Werk komt binnen</text>
-        <text x="960" y="150" font-size="14" fill="#334155" text-anchor="end" data-i="fw-out">Werk is klaar</text>
-        <g fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"><circle cx="706" cy="40" r="9"></circle><path d="M690 70c0-10 7-16 16-16s16 6 16 16"></path></g>
-        <text class="fw-ph1" x="734" y="60" font-size="15" font-weight="600" fill="#0f172a" data-i="fw-m1">Medewerker doet alles zelf</text>
-        <text class="fw-ph2" x="734" y="60" font-size="15" font-weight="600" fill="#0f172a" data-i="fw-m2">Medewerker keurt goed</text>
-        <text class="fw-ph3" x="734" y="60" font-size="15" font-weight="600" fill="#0f172a" data-i="fw-m3">Alleen nog de uitzonderingen</text>
-        <path class="fw-ph23" d="M340,110 C420,110 420,214 500,214 C580,214 580,110 660,110" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="5 6"></path>
-        <circle cx="500" cy="290" r="62" fill="none" stroke="#e2e8e5" stroke-width="14"></circle>
-        <circle class="fw-wheel" cx="500" cy="290" r="62" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="80 49.87"></circle>
-        <circle cx="500" cy="290" r="38" fill="#0f172a"></circle>
-        <text x="500" y="298" font-size="24" font-weight="600" fill="#ffffff" text-anchor="middle">AI</text>
-        <text x="596" y="286" font-size="15" font-weight="600" fill="#0f172a" data-i="fw-w">Draait mee op de achtergrond</text>
-        <text class="fw-ph1" x="596" y="308" font-size="14" fill="#334155" data-i="fw-w1">Kijkt mee, neemt nog niets over</text>
-        <text class="fw-ph2" x="596" y="308" font-size="14" fill="#334155" data-i="fw-w2">Doet het voorwerk, naast de huidige werkwijze</text>
-        <text class="fw-ph3" x="596" y="308" font-size="14" fill="#334155" data-i="fw-w3">Verwerkt de routine, sneller en gelijkmatig</text>
-        <text x="40" y="266" font-size="15" font-weight="600" fill="#0f172a" data-i="fw-b">Handwerk</text>
-        <rect x="40" y="278" width="260" height="10" rx="5" fill="#e2e8e5"></rect>
-        <rect class="fw-bar" x="40" y="278" width="260" height="10" rx="5" fill="#0f172a"></rect>
-        <text class="fw-ph1" x="40" y="312" font-size="14" fill="#334155" data-i="fw-b1">Zoals het nu is</text>
-        <text class="fw-ph2" x="40" y="312" font-size="14" fill="#334155" data-i="fw-b2">Wordt minder</text>
-        <text class="fw-ph3" x="40" y="312" font-size="14" fill="#334155" data-i="fw-b3">Alleen wat aandacht vraagt</text>
-        <g><circle class="fw-dot fw-s" r="7" fill="#0f172a" style="animation-delay:-0.4s;offset-distance:92%"></circle></g><g class="fw-ph12"><circle class="fw-dot fw-s" r="7" fill="#0f172a" style="animation-delay:-1.4s;offset-distance:20%"></circle></g><g class="fw-ph12"><circle class="fw-dot fw-s" r="7" fill="#0f172a" style="animation-delay:-2.4s;offset-distance:40%"></circle></g><g class="fw-ph1"><circle class="fw-dot fw-s" r="7" fill="#0f172a" style="animation-delay:-3.4s;offset-distance:55%"></circle></g><g class="fw-ph1"><circle class="fw-dot fw-s" r="7" fill="#0f172a" style="animation-delay:-4.4s;offset-distance:70%"></circle></g><g class="fw-ph1"><circle class="fw-dot fw-s" r="7" fill="#0f172a" style="animation-delay:-5.4s;offset-distance:85%"></circle></g><g class="fw-ph23"><circle class="fw-dot fw-d" r="7" fill="#0f172a" style="animation-delay:-0.9s;offset-distance:15%"></circle></g><g class="fw-ph23"><circle class="fw-dot fw-d" r="7" fill="#0f172a" style="animation-delay:-3.9s;offset-distance:65%"></circle></g><g class="fw-ph3"><circle class="fw-dot fw-d" r="7" fill="#0f172a" style="animation-delay:-1.9s;offset-distance:32%"></circle></g><g class="fw-ph3"><circle class="fw-dot fw-d" r="7" fill="#0f172a" style="animation-delay:-2.9s;offset-distance:50%"></circle></g><g class="fw-ph3"><circle class="fw-dot fw-d" r="7" fill="#0f172a" style="animation-delay:-4.9s;offset-distance:82%"></circle></g>
-      </svg>
-      </div>
-      <div class="fw-caps">
-        <div class="fw-cap1"><small>01</small><h3 data-i="fw-c1h">Meekijken</h3><p data-i="fw-c1">We leggen vast hoe het werk in de praktijk verloopt. Er verandert nog niets aan de werkwijze.</p></div>
-        <div class="fw-cap2"><small>02</small><h3 data-i="fw-c2h">Meedraaien</h3><p data-i="fw-c2">De oplossing draait naast de huidige werkwijze. Een medewerker controleert en keurt goed.</p></div>
-        <div class="fw-cap3"><small>03</small><h3 data-i="fw-c3h">Overnemen wat bewezen werkt</h3><p data-i="fw-c3">De routine loopt vanzelf. Je mensen houden tijd over voor de uitzonderingen en voor de klant.</p></div>
+        <p class="fine" data-i="cta-fine">Een kennismaking duurt een half uur en is gratis.</p>
       </div>
     </div>
   </section>
 
-  <section id="praktijk">
-    <div class="wrap reveal">
-      <div class="label" data-i="t-label">Uit de praktijk</div><h2 class="h2" data-i="n-p-h">Voorbeelden van toepassingen</h2>
-      <div class="cards2">
-        <article class="pc dark"><div class="label" data-i="n-p1-l">Softwarebedrijf in transport</div><h3 data-i="ft-h">Een interne AI-collega</h3><p data-i="n-p1-p">Een assistent die meerdere databases en bedrijfsprocessen samenbrengt, zodat medewerkers in gewone taal bij de juiste informatie komen. Het systeem leerde van het gebruik en werd daardoor steeds breder inzetbaar.</p><div class="pc-r"><b data-i="n-yield">Wat het oplevert</b><span data-i="n-p1-r">Aanzienlijk minder tijd nodig voor het opzoeken van informatie en het voorbereiden van presentaties.</span></div></article>
-        <article class="pc mint"><div class="label" data-i="n-p2-l">Logistiek dienstverlener</div><h3 data-i="n-p2-h">Financiële processen automatiseren</h3><p data-i="n-p2-p">Van het automatisch verwerken van inkoopfacturen en verkeersboetes tot het voorbereiden van boekingen. Eerst het proces vastleggen zoals het in de praktijk verloopt, daarna gericht automatiseren. De medewerker blijft controleren en goedkeuren.</p><div class="pc-r"><b data-i="n-yield">Wat het oplevert</b><span data-i="n-p2-r">Minder handmatig werk en sneller overzicht van wat nog openstaat.</span></div></article>
+  <section id="zo-werkt-het" class="wrap" aria-labelledby="wb-title">
+    <div class="werkbak" data-phase="1">
+      <div class="wb-head">
+        <div>
+          <h2 id="wb-title" data-i="wb-h">AI die meeloopt met je operatie</h2>
+          <p data-i="wb-p">Het dagelijkse werk loopt door. AI neemt stap voor stap het routinewerk over, pas als het aantoonbaar klopt.</p>
+        </div>
+        <fieldset class="phases">
+          <legend class="sr-only" data-i="wb-legend">Kies een fase</legend>
+          <label><input type="radio" name="fase" value="1" checked><span><b>1</b><i data-i="ph1">Meekijken</i></span></label>
+          <label><input type="radio" name="fase" value="2"><span><b>2</b><i data-i="ph2">Meedraaien</i></span></label>
+          <label><input type="radio" name="fase" value="3"><span><b>3</b><i data-i="ph3">Overnemen</i></span></label>
+        </fieldset>
+      </div>
+
+      <ul class="tiles" aria-label="Binnenkomend werk, voorbeeld"></ul>
+
+      <div class="wb-foot" id="wb-status">
+        <div>
+          <h3 class="phase-title">Meekijken</h3>
+          <p class="phase-desc">We leggen vast hoe het werk in de praktijk verloopt. Er verandert nog niets aan de werkwijze.</p>
+        </div>
+        <p class="count"></p>
+      </div>
+    </div>
+    <p class="note" data-i="wb-note">Ter illustratie. Welk werk AI overneemt, hangt af van je eigen processen.</p>
+  </section>
+
+  <section id="voorbeelden" class="wrap section">
+    <h2 data-i="p-h">Uit de praktijk</h2>
+    <div class="cases">
+      <article class="case">
+        <p class="sector" data-i="p1-l">Softwarebedrijf in transport</p>
+        <h3 data-i="p1-h">Een interne AI-collega</h3>
+        <p data-i="p1-p">Een assistent die meerdere databases en bedrijfsprocessen samenbrengt, zodat medewerkers in gewone taal bij de juiste informatie komen. Het systeem leerde van het gebruik en werd daardoor steeds breder inzetbaar.</p>
+        <p class="result"><strong data-i="yield">Wat het oplevert</strong><span data-i="p1-r">Aanzienlijk minder tijd voor het opzoeken van informatie en het voorbereiden van presentaties.</span></p>
+      </article>
+      <article class="case">
+        <p class="sector" data-i="p2-l">Logistiek dienstverlener</p>
+        <h3 data-i="p2-h">Financiële processen automatiseren</h3>
+        <p data-i="p2-p">Van het verwerken van inkoopfacturen en verkeersboetes tot het voorbereiden van boekingen. Eerst het proces vastleggen zoals het in de praktijk verloopt, daarna gericht automatiseren. De medewerker blijft controleren en goedkeuren.</p>
+        <p class="result"><strong data-i="yield">Wat het oplevert</strong><span data-i="p2-r">Minder handmatig werk en sneller overzicht van wat nog openstaat.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="inzet" class="wrap section split">
+    <div class="intro">
+      <h2 data-i="d-h">Inzetbaar waar het nodig is</h2>
+      <p data-i="d-p1">Van een koers op directieniveau tot het trainen van teams. Als los onderdeel of als samenhangend traject.</p>
+      <p data-i="d-p2">Niet elke organisatie heeft ruimte voor een eigen AI-specialist. Wij brengen die kennis in, zo lang als nodig, en dragen haar over aan je eigen mensen.</p>
+    </div>
+    <dl class="services">
+      <div>
+        <dt data-i="d1h">Strategie en richting</dt>
+        <dd data-i="d1">Een onderbouwde koers en een haalbare roadmap, afgestemd met de directie.</dd>
+      </div>
+      <div>
+        <dt data-i="d2h">Procesoptimalisatie</dt>
+        <dd data-i="d2">Knelpunten wegnemen en werkwijzen standaardiseren, ook waar AI niet de oplossing is.</dd>
+      </div>
+      <div>
+        <dt data-i="d3h">Realisatie</dt>
+        <dd data-i="d3">We bouwen de oplossing, of begeleiden je eigen team bij het bouwen.</dd>
+      </div>
+      <div>
+        <dt data-i="d4h">Training</dt>
+        <dd data-i="d4">Een dagdeel waarin je team leert AI veilig en doelgericht toe te passen.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="prijzen" class="wrap section">
+    <div class="section-head">
+      <h2 data-i="a-h">Van eerste gesprek tot oplossing</h2>
+      <p data-i="a-p">Elke stap heeft een duidelijk resultaat en een vooraf afgesproken prijs.</p>
+    </div>
+    <ol class="prices">
+      <li>
+        <div>
+          <h3 data-i="a1h">Introductiegesprek</h3>
+          <p class="p-desc" data-i="a1">Een verkennend gesprek over waar in je organisatie de meeste winst te behalen is, en of wij daarin iets kunnen betekenen.</p>
+        </div>
+        <p><span class="amount" data-i="a1pr">Gratis</span><span class="cond" data-i="a1s">Vrijblijvend</span></p>
+        <a class="link" href="over.html#contact" data-umami-event="Aanbod: introductie" data-i="a1c">Plan een introductie</a>
+      </li>
+      <li>
+        <div>
+          <h3 data-i="a2h">Analyse</h3>
+          <p class="p-desc" data-i="a2">Een verdiepende analyse van processen en data. Je krijgt een onderbouwd plan en een prioritering van de kansen.</p>
+        </div>
+        <p><span class="amount" data-i="a2pr">Vaste prijs</span><span class="cond" data-i="a2s">Vooraf afgesproken</span></p>
+        <a class="link" href="over.html#contact" data-umami-event="Aanbod: analyse" data-i="a2c">Bespreek de analyse</a>
+      </li>
+      <li>
+        <div>
+          <h3 data-i="a3h">Training AI in de praktijk</h3>
+          <p class="p-desc" data-i="a3">Een dagdeel op locatie, waarin deelnemers oefenen met hun eigen werk.</p>
+        </div>
+        <p><span class="amount" data-i="a3pr">Vanaf € 1.750</span><span class="cond" data-i="a3s">Excl. btw, 6 tot 12 deelnemers</span></p>
+        <a class="link" href="ai-training/" data-href-en="ai-training/en.html" data-umami-event="Aanbod: training" data-i="a3c">Bekijk de training</a>
+      </li>
+      <li>
+        <div>
+          <h3 data-i="a4h">Maatwerk</h3>
+          <p class="p-desc" data-i="a4">Strategie, procesverbetering of de bouw en invoering van een oplossing.</p>
+        </div>
+        <p><span class="amount" data-i="a4pr">Op offerte</span><span class="cond" data-i="a4s">Vaste prijs per stap</span></p>
+        <a class="link" href="over.html#contact" data-umami-event="Aanbod: maatwerk" data-i="a4c">Vraag een offerte aan</a>
+      </li>
+    </ol>
+  </section>
+
+  <section id="ervaring" class="wrap section split">
+    <h2 data-i="o-h">Ervaring van werkvloer tot directie</h2>
+    <div class="about-body">
+      <p class="lead" data-i="o-p1">Onze achtergrond ligt in transport, supply chain en software, in functies van operatie tot directie. We spreken de taal van de werkvloer en van de bestuurskamer.</p>
+      <p data-i="o-p2">Je werkt rechtstreeks met de mensen die de oplossing ook bouwen.</p>
+      <p data-i="o-p3">AI staat niet los van de rest van je IT. Daarom werken we samen met vaste partners, onder meer een specialist in kantoorautomatisering. Zo sluit wat we bouwen aan op de systemen waar je organisatie dagelijks mee werkt.</p>
+      <p class="more"><a class="link" href="over.html" data-i="o-a">Meer over Proficia</a></p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="closing">
+      <div>
+        <h2 data-i="b-h">Weten waar je organisatie staat?</h2>
+        <p class="closing-text" data-i="b-p">Plan een verkennend gesprek van een half uur, of begin met de quickscan.</p>
+        <div class="actions">
+          <a class="btn" href="over.html#contact" data-umami-event="CTA: kennismaking" data-i="cta">Plan een kennismaking</a>
+          <a class="link" href="quickscan.html" data-umami-event="CTA: quickscan" data-i="qs">Doe de AI-quickscan</a>
+        </div>
+      </div>
+      <div class="layers">
+        <h3 data-i="l-h">De quickscan laat per laag zien waar je staat</h3>
+        <ol>
+          <li data-i="l5">Mensen en resultaat</li>
+          <li data-i="l4">AI en automatisering</li>
+          <li data-i="l3">Processen</li>
+          <li data-i="l2">Data en kennis</li>
+          <li data-i="l1">Governance, compliance en security</li>
+        </ol>
+        <p class="fine" data-i="l-f">Acht vragen, kosteloos. Je antwoorden blijven in je eigen browser.</p>
       </div>
     </div>
   </section>
-
-  <section id="rol" class="mintband">
-    <div class="wrap duo reveal">
-      <div><div class="label" data-i="n-r-l">Onze rol</div><h2 class="h2" data-i="n-r-h">De kennis van een AI-specialist, zonder vacature</h2></div>
-      <div class="big"><p data-i="n-r-p1">Niet elke organisatie heeft ruimte voor een eigen AI-specialist. Proficia brengt die kennis in, in de omvang en voor de periode die bij je past.</p><p data-i="n-r-p2"><b>We bepalen samen de richting en dragen de kennis over aan je eigen mensen.</b> Zo ligt het fundament er nu, en hoeft je organisatie over een of twee jaar niet onder druk om te schakelen.</p></div>
-    </div>
-  </section>
-
-  <section id="wat">
-    <div class="wrap reveal">
-      <div class="label" data-i="h-d-label">Wat we doen</div><h2 class="h2" data-i="n-d-h">Inzetbaar waar het nodig is</h2>
-      <p class="lead" data-i="n-d-p">Van een koers op directieniveau tot het trainen van teams. Als los onderdeel of als samenhangend traject.</p>
-      <div class="svc4">
-        <a href="diensten.html#diensten"><small>01</small><h3 data-i="sv1h">Strategie en richting</h3><p data-i="n-d1">Een onderbouwde koers en een haalbare roadmap, afgestemd met de directie.</p></a>
-        <a href="diensten.html#diensten"><small>02</small><h3 data-i="sv2h">Procesoptimalisatie</h3><p data-i="n-d2">Knelpunten wegnemen en werkwijzen standaardiseren, ook waar AI niet de oplossing is.</p></a>
-        <a href="diensten.html#diensten"><small>03</small><h3 data-i="n-d3h">Realisatie</h3><p data-i="n-d3">We bouwen de oplossing, of begeleiden je eigen team bij het bouwen.</p></a>
-        <a href="ai-training/" data-href-en="ai-training/en.html"><small>04</small><h3 data-i="n-d4h">Training</h3><p data-i="n-d4">Een dagdeel waarin je team leert AI veilig en doelgericht toe te passen.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="basis" class="white">
-    <div class="wrap duo reveal">
-      <div><div class="label" data-i="f-label">Het fundament</div><h2 class="h2" data-i="n-f-h">AI is zo sterk als het fundament eronder</h2><p class="lead" data-i="n-f-p">Zonder betrouwbare data en eenduidige processen levert ook het beste model weinig op. Daarom bouwen we van onder naar boven.</p><a class="textlink" href="aanpak.html" data-i="n-f-a">Bekijk de aanpak</a></div>
-      <div class="pyr">
-        <div class="p5" data-i="l5h">Mensen en resultaat</div>
-        <div class="p4" data-i="l4h">AI en automatisering</div>
-        <div class="p3" data-i="l3h">Processen</div>
-        <div class="p2" data-i="l2h">Data en kennis</div>
-        <div class="p1" data-i="l1h">Governance, compliance en security</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="aanbod">
-    <div class="wrap reveal">
-      <div class="label" data-i="n-a-l">Aanbod en prijzen</div><h2 class="h2" data-i="n-a-h">Van eerste gesprek tot oplossing</h2>
-      <p class="lead" data-i="n-a-p">Elke stap heeft een duidelijk resultaat en een vooraf afgesproken prijs.</p>
-      <div class="offer">
-        <div class="oc rec"><div class="oc-h"><h3 data-i="n-a1h">Introductiegesprek</h3><em data-i="n-a1b">Eerste stap</em></div><div class="pr"><b data-i="n-a1pr">Gratis</b><small data-i="n-a1s">vrijblijvend</small></div><p data-i="n-a1">Een verkennend gesprek over waar in je organisatie de meeste winst te behalen is, en of wij daarin iets kunnen betekenen.</p><a class="btn solid" href="over.html?onderwerp=Kennismaking#contact" data-umami-event="Aanbod: introductie" data-i="n-a1c">Plan een introductie</a></div>
-        <div class="oc"><div class="oc-h"><h3 data-i="n-a2h">Analyse</h3></div><div class="pr"><b data-i="n-a2pr">Vaste prijs</b><small data-i="n-a2s">vooraf afgesproken</small></div><p data-i="n-a2">Een verdiepende analyse van processen en data, met als resultaat een onderbouwd plan en een prioritering van de kansen.</p><a class="btn line" href="over.html#contact" data-umami-event="Aanbod: analyse" data-i="n-a2c">Bespreek de analyse</a></div>
-        <div class="oc"><div class="oc-h"><h3 data-i="n-a3h">Training AI in de praktijk</h3></div><div class="pr"><b data-i="n-a3pr">Vanaf € 1.750</b><small data-i="n-a3s">excl. btw, 6 tot 12 deelnemers</small></div><p data-i="n-a3">Een dagdeel op locatie, waarin deelnemers oefenen met hun eigen werk.</p><a class="btn line" href="ai-training/" data-href-en="ai-training/en.html" data-umami-event="Aanbod: training" data-i="n-a3c">Bekijk de training</a></div>
-        <div class="oc"><div class="oc-h"><h3 data-i="n-a4h">Maatwerk</h3></div><div class="pr"><b data-i="n-a4pr">Op offerte</b><small data-i="n-a4s">vaste prijs per stap</small></div><p data-i="n-a4">Strategie, procesverbetering of de bouw en invoering van een oplossing.</p><a class="btn line" href="over.html#contact" data-umami-event="Aanbod: maatwerk" data-i="n-a4c">Plan een kennismaking</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="wie" class="white">
-    <div class="wrap duo reveal">
-      <div><div class="label" data-i="o-label">Over Proficia</div><h2 class="h2" data-i="n-o-h">Ervaring van werkvloer tot directie</h2><a class="textlink" href="over.html" data-i="n-o-a">Meer over Proficia</a></div>
-      <div><p class="lead" style="margin-bottom:14px" data-i="n-o-p1">Onze achtergrond ligt in transport, supply chain en software, in functies van operatie tot directie. Daardoor spreken we de taal van de werkvloer en van de bestuurskamer.</p><p class="lead" style="margin:0" data-i="n-o-p2">Je werkt rechtstreeks met de mensen die de oplossing ook realiseren.</p></div>
-    </div>
-  </section>
-
-  <section id="samenwerking">
-    <div class="wrap duo reveal">
-      <div><div class="label" data-i="n-s-l">Samenwerking</div><h2 class="h2" data-i="n-s-h">Sterker met vaste partners</h2></div>
-      <div><p class="lead" style="margin-bottom:14px" data-i="n-s-p1">AI staat niet los van de rest van je IT. Veel toepassingen die we vandaag kennen, worden de komende jaren anders ingezet of komen in een andere omgeving terecht.</p><p class="lead" style="margin:0" data-i="n-s-p2">Daarom werkt Proficia samen met partners die ons aanvullen, onder meer een specialist in kantoorautomatisering. Zo sluit wat we bouwen aan op de systemen waar je organisatie dagelijks mee werkt.</p></div>
-    </div>
-  </section>
-
-  <section class="band"><div class="wrap">
-    <div><h2 data-i="n-b-h">Weten waar je organisatie staat?</h2><p data-i="n-b-p">Start met de quickscan, of plan een verkennend gesprek van een half uur.</p></div>
-    <div class="actions"><a class="btn solid" href="quickscan.html" data-umami-event="CTA: quickscan" data-i="qb-b1">Start de quickscan</a><a class="btn line" href="over.html#contact" data-i="cta1">Plan een kennismaking</a></div>
-  </div></section>
-
 </main>
+
 <footer>
   <div class="wrap">
     <span>© 2026 Proficia · Erik van Setten · Ede</span>
@@ -622,23 +571,82 @@ section.mintband{background:#ecfdf5;border-bottom-color:#a7f3d0}
 </footer>
 
 <script>
-var FORM_ENDPOINT = 'https://formsubmit.co/ajax/evansetten@proficia.nl';
-var BOOKING_URL = '';
-var EN = {"eyebrow": "Proficia · Strategy, processes and AI", "h1a": "AI where it can.", "h1b": "People where it matters.", "lede": "We help organisations shape their processes and their use of AI so that people work faster and better. From strategy to implementation, tailored and always within European rules.", "cta1": "Schedule an introduction", "cta2": "See the foundation", "focus": "What you can expect", "e1h": "Overview", "e1": "The whole chain in view before anything gets built", "e2h": "A working solution", "e2": "You get something that runs in practice", "e3h": "Responsible", "e3": "GDPR, AI Act and security from the first step", "e4h": "Together", "e4": "Tailored, in partnership with your own people", "cta3": "Take the AI quick scan", "d-label": "Services", "d-h": "From strategy to daily practice", "d-lead": "AI is a means, not an end. Sometimes a better process is the biggest gain, sometimes smart automation. We look at what your organisation needs.", "sv1h": "Strategy and direction", "sv1": "Where do you want to go, and what role do data and AI play? A clear course, priorities and a realistic roadmap, at executive level.", "sv2h": "Process optimisation", "sv2": "Mapping processes, solving bottlenecks and standardising. Even when no AI is involved.", "sv3h": "Implementation and automation", "sv3": "Building and introducing solutions that take over work, connected to your existing systems and with people in control.", "sv4h": "Embedding AI in the organisation", "sv4": "Choosing the right tools, practical tips and training, so employees use AI safely and independently in their daily work.", "n-b": "Always:", "n": "compliance with the GDPR and the European AI Act, attention to security and clear agreements on who decides what.", "t-label": "In practice", "t-h": "What it delivers", "ft-label": "Featured", "ft-h": "An internal AI colleague", "cv-h": "Question", "cv": "Employees gathered information from several systems. It took time and depended on who knew what.", "ca-h": "Approach", "ca": "An AI assistant that works with the organisation's own data, within its own domain. Colleagues ask a question in plain language and get a well-founded answer.", "cr-h": "Result", "cr": "Faster insight, better prepared conversations, and customers who are informed proactively. Opportunities and problems surface earlier.", "c1h": "Documents and invoices", "c1": "Reading invoices from the inbox and turning them into a proposal that an employee checks and processes.", "c2h": "Inbox and requests", "c2": "Insight into what comes in, with messages routed automatically to the right person or process.", "c3h": "Checks and exceptions", "c3": "Connecting data from different systems, so exceptions stand out and the rest runs by itself.", "tr-label": "Training", "tr-h": "AI in practice", "tr-lead": "A half-day session in which your team learns to use AI safely and sensibly, practising on their own work. You finish with three concrete applications for your processes, and a demonstrable step towards the AI literacy the AI Act asks of organisations.", "tf1h": "Duration", "tf1": "4 hours, at your location", "tf2h": "Group", "tf2": "6 to 12 participants", "tf3h": "Prior knowledge", "tf3": "Not needed", "ag1h": "What AI can and cannot do", "ag1": "How it works, where it is strong and where it makes mistakes.", "ag2h": "Safe and within the rules", "ag2": "Which data is and is not allowed, GDPR and the AI Act in plain language.", "ag3h": "Asking good questions", "ag3": "Practising on your own tasks: emails, reports, summaries and analyses.", "ag4h": "From task to process", "ag4": "Where is the manual work, and where does AI help and where does it not?", "ag5h": "Choose and agree", "ag5": "Together choose a top 3 of applications, each with an owner and a first step.", "tv1h": "Standard", "tv1": "Intake call, the session itself and a summary with your top 3 applications.", "tv1p": "€ 1,750 excl. VAT", "tv2h": "Tailored", "tv2": "Standard plus short interviews with employees beforehand, so we practise on their real tasks.", "tv2p": "€ 2,450 excl. VAT", "tr-cta": "Request the training", "a-label": "Approach", "a-h": "Technology follows the goal", "a-lead": "There is no generic solution. Every organisation has its own processes, data and people. That is why every assignment is tailored, and always a partnership.", "p1h": "People in control", "p1": "AI does the groundwork; people review, decide and keep the overview. Human in the loop, by design.", "p2h": "Understand the destination first", "p2": "Goal, process and exceptions are clear before anything gets built.", "p3h": "End-to-end overview", "p3": "The whole chain in view, not optimising one part at the expense of the rest.", "p4h": "The right model for each task", "p4": "Different models and tools, chosen for what works, what it costs and what your organisation can handle.", "p5h": "Always tailored", "p5": "A solution that fits your processes and ambition.", "p6h": "Together, with your own people", "p6": "We work alongside your team, so knowledge and ownership stay in your organisation.", "c-label": "Responsible", "c-h": "Within European rules", "c-lead": "We build compliance in from the first step. That way a good solution never has to be rolled back later.", "co1h": "GDPR", "co1": "Only the data that is needed, with clear agreements on processing and retention.", "co2h": "EU AI Act", "co2": "Insight into the risk class of an application, documentation and AI literacy of employees.", "co3h": "Security", "co3": "Role-based access, logging and as much as possible within your own environment.", "co4h": "Governance", "co4": "Who owns it, who approves and how it stays manageable as it grows.", "o-label": "About Proficia", "o-h": "From the shop floor to the boardroom", "oq": "“The biggest gains are not in the smartest technology, but in understanding how the work really gets done.”", "o1": "Proficia was founded by Erik van Setten. He has worked in operations, management and at board level, up to and including the role of managing director. That means he knows the work from every angle: day-to-day execution, leading teams, stakeholder management, strategy and steering change programmes.", "o2": "We bring that experience to every assignment: listening, overseeing the chain and working with the people who do the work towards a solution that keeps working. Direct and honest, even when that means AI is not the best choice somewhere.", "m1h": "Experience", "m1": "From operations to director and MD", "m4h": "Strengths", "m4": "Stakeholder management, leadership and change", "m3h": "Based in", "li": "View Erik van Setten on LinkedIn", "k-h": "Let’s talk", "k-lead": "Tell us briefly what you are working on. We will get back to you within two working days for a first, no-obligation conversation.", "fl1": "Name", "fl2": "Organisation", "fl3": "Email", "fl4": "Phone (optional)", "fl5": "Topic", "o1x": "Introduction", "o2x": "Strategy and direction", "o3x": "Process optimisation", "o4x": "Implementation and automation", "o5x": "Embedding AI in the organisation", "o6x": "Training AI in practice", "fl6": "Message", "ph:msg": "What are you running into, or what do you want to achieve?", "consent": "We only use your details to contact you about your question. Read the <a href=\"privacy.html\">privacy statement</a> (Dutch).", "send": "Send message", "book": "Book a meeting directly", "k1": "Phone", "copy1": "Copy", "copy2": "Copy", "o7x": "Discuss my AI quick scan", "foot": "Chamber of Commerce 42189233 · VAT NL005570911B10", "priv": "Privacy", "f-label": "The foundation", "f-h": "Good AI starts at the bottom", "f-lead": "A good result is built from fixed building blocks that rest on one another. Without good, structured data you cannot expect a good outcome, however clever the model. That is why we always build from the bottom up.", "cap1": "Result", "cap2": "Build from the bottom up", "l5h": "People and results", "l5": "Better decisions, less manual work and employees who like working with it.", "l4h": "AI and automation", "l4": "The right model or tool for each task, with a human in the loop and connected to the systems you already use.", "l3h": "Processes", "l3": "Clear, standardised ways of working. Automating a messy process only produces mess faster.", "l2h": "Data and knowledge", "l2": "The starting point of every application: reliable data from your own systems, and the knowledge that now lives in people’s heads, such as ways of working, agreements and exceptions.", "l1h": "Governance, compliance and security", "l1": "Who may see and decide what, and how do you comply with the GDPR and the AI Act? This layer carries everything above it.", "o-lead": "Then you take it outward, in small, controlled steps:", "so1h": "1. Within your own domain", "so1": "First internally, with your own data and people.", "so2h": "2. Proven in practice", "so2": "Alongside the current way of working, until it demonstrably works, measured against criteria agreed in advance.", "so3h": "3. To customers and partners", "so3": "Only then outwards, step by step and under control.", "o-after": "After that, you keep measuring and adjusting. An AI solution is never ‘finished’.", "lpd-h": "What we do", "lpd-l5": "Training, handover and measuring whether it works.", "lpv-h": "Example", "lpv-l5": "After three months demonstrably less manual work, in hours per week, and a team that suggests improvements itself.", "lpd-l4": "Choosing the right model or tool per task, connecting it to your existing systems, keeping people in the loop.", "lpv-l4": "Having invoices read from the inbox automatically; an employee checks and approves.", "lpd-l3": "Mapping processes as they really run, solving bottlenecks and standardising.", "lpv-l3": "Reducing a check that was done five different ways to one fixed route, before anything is automated.", "lpd-l2": "Mapping sources, measuring quality and capturing the knowledge in people’s heads.", "lpv-l2": "Capturing the way of working of a departing colleague in a knowledge base that an AI colleague later uses.", "lpd-l1": "Ground rules for AI use, roles and permissions, and checks against the GDPR and the AI Act.", "lpv-l1": "A one-page AI policy everyone knows, and an overview of all AI applications with an owner.", "f-hint": "Click a layer to see what it involves and an example.", "w-label": "How we work", "w-h": "Start small, prove it works", "w-lead": "Every assignment goes through the same four steps. You always know where you stand and what it delivers.", "s1h": "Understand", "s1": "Capture the process and data as they really are, including the exceptions. That knowledge stays in your organisation.", "s2h": "Start small", "s2": "Choose one process with a lot of manual work and a clear gain, and make a first version for it.", "s3h": "Run side by side", "s3": "The solution runs alongside the current way of working until the outcome is right week after week.", "s4h": "Hand over", "s4": "Your team takes over, with a work instruction, training and a fixed place for the exceptions.", "st1": "Step 1", "st2": "Step 2", "st3": "Step 3", "st4": "Step 4", "h-d-label": "What we do", "h-d-h": "From strategy to daily practice", "h-d-lead": "AI is a means, not an end. Sometimes a better process is the biggest gain, sometimes smart automation.", "ts1": "A clear course and a realistic roadmap, at executive level.", "more": "Read more →", "ts2": "Solving bottlenecks and standardising, even without AI.", "ts3": "Solutions that take over work, with people in control.", "ts4h": "Training: AI in practice", "ts4": "A half-day session in which your team learns to use AI safely and sensibly.", "h-more-cases": "More examples →", "qb-b2": "Or schedule an introduction", "qb-h": "Where does your organisation stand?", "qb-p": "Eight short questions, your result per layer of the foundation straight away. Your answers stay in your own browser.", "qb-b1": "Start the quick scan", "pd-l": "Services", "pd-h": "From strategy to daily practice", "pd-p": "Four ways we help organisations, separately or together. Always tailored and within European rules.", "db-b2": "Take the quick scan first", "db-h": "Curious what fits your organisation?", "db-p": "In a first conversation we look at where the biggest gain is. No obligation.", "db-b1": "Schedule an introduction", "pa-l": "Approach", "pa-h": "Foundation first, then technology", "pa-p": "How we work: building from the bottom up, people in control, and starting small until it demonstrably works.", "ab-h": "Which layer needs attention in your organisation?", "ab-p": "The quick scan shows you in a few minutes.", "ab-b1": "Start the quick scan", "pt-l": "Training", "pt-h": "AI in practice", "pt-p": "A half-day session for your team, practising on their own work, with three concrete applications as the result.", "tr-label2": "Programme and price", "tr-h2": "What you get", "tb-h": "A training for your team?", "tb-p": "Tell us how many people and what you do, and we will tailor the programme.", "tb-b1": "Request the training", "po-l": "About Proficia", "po-h": "From the shop floor to the boardroom", "po-p": "Proficia helps organisations with strategy, processes and responsible AI. Founded by Erik van Setten, with experience from operations to board level.", "o-label2": "Erik van Setten", "o-h2": "Who you will talk to", "pq-l": "AI quick scan", "pq-h": "Where does your organisation stand?", "pq-p": "Eight short questions about the five layers of the foundation. You will immediately see where you stand and what a logical first step is. Your answers are not stored or sent.", "qs-back": "← Previous", "qs-r-l": "Your result", "qs-c": "Discuss your result", "qs-again": "Start over", "qs-note": "This is a first indication based on eight questions, not a full analysis.", "nav1": "Services", "nav3": "Approach", "nav7": "Training", "nav5": "About", "nav6": "Contact", "navqs": "AI quick scan", "menu": "Menu", "n-eyebrow": "Strategy, processes and AI", "n-lede": "Proficia helps organisations set up AI and process improvement so that work demonstrably gets faster and better. From strategy to a solution that runs in practice, within European regulations.", "n-cta2": "Or schedule an introduction", "n-note": "Eight questions, immediate insight per layer. Free of charge, and your answers stay in your own browser.", "n-qs-h": "Your result per layer", "n-qs-ex": "Example", "n-lv1": "Under way", "n-lv2": "Starting", "n-lv3": "Strong", "n-qs-f": "The result shows where your organisation stands and which layer needs attention first.", "n-p-h": "Examples of applications", "n-p1-l": "Software company in transport", "n-p1-p": "An assistant that brings several databases and business processes together, so employees reach the right information in plain language. The system learned from use and became more widely applicable over time.", "n-yield": "What it delivers", "n-p1-r": "Considerably less time needed to look up information and prepare presentations.", "n-p2-l": "Logistics service provider", "n-p2-h": "Automating financial processes", "n-p2-p": "From automatically processing purchase invoices and traffic fines to preparing bookings. First capture the process as it runs in practice, then automate selectively. The employee keeps checking and approving.", "n-p2-r": "Less manual work and a faster overview of what is still open.", "n-r-l": "Our role", "n-r-h": "The knowledge of an AI specialist, without a vacancy", "n-r-p1": "Not every organisation has room for its own AI specialist. Proficia brings in that knowledge, at the scale and for the period that suits you.", "n-r-p2": "<b>Together we set the direction and transfer the knowledge to your own people.</b> That way the foundation is in place now, and your organisation does not have to switch under pressure in a year or two.", "n-d-h": "Deployable where it is needed", "n-d-p": "From a course at executive level to training teams. As a separate part or as a coherent programme.", "n-d1": "A well-founded course and a feasible roadmap, aligned with the board.", "n-d2": "Removing bottlenecks and standardising ways of working, also where AI is not the answer.", "n-d3h": "Realisation", "n-d3": "We build the solution, or guide your own team in building it.", "n-d4h": "Training", "n-d4": "A half-day session in which your team learns to apply AI safely and purposefully.", "n-f-h": "AI is only as strong as the foundation beneath it", "n-f-p": "Without reliable data and unambiguous processes even the best model delivers little. That is why we build from the bottom up.", "n-f-a": "See the approach", "n-a-l": "Offer and prices", "n-a-h": "From first conversation to solution", "n-a-p": "Every step has a clear result and a price agreed in advance.", "n-a1h": "Introductory conversation", "n-a1b": "First step", "n-a1pr": "Free", "n-a1s": "no obligation", "n-a1": "An exploratory conversation about where in your organisation the biggest gain lies, and whether we can contribute to it.", "n-a1c": "Schedule an introduction", "n-a2h": "Analysis", "n-a2pr": "Fixed price", "n-a2s": "agreed in advance", "n-a2": "An in-depth analysis of processes and data, resulting in a well-founded plan and a prioritisation of opportunities.", "n-a2c": "Discuss the analysis", "n-a3h": "Training: AI in practice", "n-a3pr": "From € 1,750", "n-a3s": "excl. VAT, 6 to 12 participants", "n-a3": "A half-day session on site, in which participants practise on their own work.", "n-a3c": "See the training", "n-a4h": "Tailored work", "n-a4pr": "On quotation", "n-a4s": "fixed price per step", "n-a4": "Strategy, process improvement or building and introducing a solution.", "n-a4c": "Schedule an introduction", "n-o-h": "Experience from shop floor to boardroom", "n-o-p1": "Our background is in transport, supply chain and software, in roles from operations to board level. That is why we speak the language of both the shop floor and the boardroom.", "n-o-p2": "You work directly with the people who also build the solution.", "n-o-a": "More about Proficia", "n-s-l": "Partnership", "n-s-h": "Stronger with regular partners", "n-s-p1": "AI does not stand apart from the rest of your IT. Many applications we know today will be used differently in the coming years, or will move to a different environment.", "n-s-p2": "That is why Proficia works with partners who complement us, including a specialist in office IT. This way what we build connects to the systems your organisation works with every day.", "n-b-h": "Want to know where your organisation stands?", "n-b-p": "Start with the quick scan, or schedule an exploratory conversation of half an hour.", "fw-l": "How it works", "fw-h": "AI that runs alongside your operation", "fw-p": "Day-to-day work simply continues. In the background AI takes over routine work step by step, only once it demonstrably works.", "fw-t1": "Day-to-day work keeps going", "fw-in": "Work comes in", "fw-out": "Work is done", "fw-m1": "Employee does everything", "fw-m2": "Employee approves", "fw-m3": "Only the exceptions remain", "fw-w": "Runs along in the background", "fw-w1": "Observes, takes nothing over yet", "fw-w2": "Does the groundwork, alongside the current way of working", "fw-w3": "Handles the routine, faster and steadily", "fw-b": "Manual work", "fw-b1": "As it is today", "fw-b2": "Decreasing", "fw-b3": "Only what needs attention", "fw-c1h": "Observe", "fw-c1": "We capture how the work runs in practice. Nothing changes in the way of working yet.", "fw-c2h": "Run alongside", "fw-c2": "The solution runs alongside the current way of working. An employee checks and approves.", "fw-c3h": "Take over what is proven", "fw-c3": "The routine runs by itself. Your people have time left for the exceptions and for the customer."};
-var NL = {"eyebrow": "Proficia · Strategie, processen en AI", "h1a": "AI waar het kan.", "h1b": "De mens waar het moet.", "lede": "We helpen organisaties hun processen en de inzet van AI zo in te richten dat mensen er sneller en beter door werken. Van strategie tot implementatie, op maat en altijd binnen de Europese regels.", "cta1": "Plan een kennismaking", "cta2": "Bekijk het fundament", "focus": "Wat je van ons kunt verwachten", "e1h": "Overzicht", "e1": "De hele keten in beeld voordat er iets wordt gebouwd", "e2h": "Een werkende oplossing", "e2": "Je krijgt iets dat in de praktijk draait", "e3h": "Verantwoord", "e3": "AVG, AI Act en security vanaf de eerste stap", "e4h": "Samen", "e4": "Maatwerk, in samenwerking met je eigen mensen", "cta3": "Doe de AI-quickscan", "d-label": "Diensten", "d-h": "Van strategie tot dagelijkse praktijk", "d-lead": "AI is een middel, geen doel. Soms is een beter proces de grootste winst, soms een slimme automatisering. We kijken naar wat jouw organisatie nodig heeft.", "sv1h": "Strategie en richting", "sv1": "Waar wil je naartoe, en welke rol spelen data en AI daarin? Een heldere koers, prioriteiten en een realistische roadmap, op directieniveau.", "sv2h": "Procesoptimalisatie", "sv2": "Processen in kaart brengen, knelpunten oplossen en standaardiseren. Ook als daar geen AI aan te pas komt.", "sv3h": "Implementatie en automatisering", "sv3": "Oplossingen bouwen en invoeren die werk overnemen, gekoppeld aan je bestaande systemen en met de mens in de regie.", "sv4h": "AI in de organisatie verankeren", "sv4": "De juiste tools kiezen, praktische tips en training, zodat medewerkers AI veilig en zelfstandig gebruiken in hun dagelijkse werk.", "n-b": "Altijd:", "n": "compliance met de AVG en de Europese AI Act, aandacht voor security en duidelijke afspraken over wie wat beslist.", "t-label": "Uit de praktijk", "t-h": "Wat het oplevert", "ft-label": "Uitgelicht", "ft-h": "Een interne AI-collega", "cv-h": "Vraag", "cv": "Medewerkers zochten informatie bij elkaar uit verschillende systemen. Dat kostte tijd en hing af van wie wat wist.", "ca-h": "Aanpak", "ca": "Een AI-assistent die werkt met de eigen data van de organisatie, binnen het eigen domein. Collega's stellen een vraag in gewone taal en krijgen een onderbouwd antwoord.", "cr-h": "Resultaat", "cr": "Sneller inzicht, beter voorbereide gesprekken, en klanten die proactief worden geïnformeerd. Kansen en problemen komen eerder in beeld.", "c1h": "Documenten en facturen", "c1": "Facturen uit de mailbox uitlezen en omzetten in een voorstel dat een medewerker controleert en verwerkt.", "c2h": "Mailbox en verzoeken", "c2": "Inzicht in wat er binnenkomt, en berichten automatisch bij de juiste persoon of het juiste proces.", "c3h": "Controles en afwijkingen", "c3": "Gegevens uit verschillende systemen koppelen, zodat afwijkingen opvallen en de rest vanzelf loopt.", "tr-label": "Training", "tr-h": "AI in de praktijk", "tr-lead": "Een dagdeel waarin je team leert AI veilig en zinvol te gebruiken, met het eigen werk als oefenmateriaal. Je sluit af met drie concrete toepassingen voor jullie processen, en een aantoonbare stap in de AI-geletterdheid die de AI Act van organisaties vraagt.", "tf1h": "Duur", "tf1": "4 uur, bij jullie op locatie", "tf2h": "Groep", "tf2": "6 tot 12 deelnemers", "tf3h": "Voorkennis", "tf3": "Niet nodig", "ag1h": "Wat AI wel en niet kan", "ag1": "Hoe het werkt, waar het sterk is en waar het fouten maakt.", "ag2h": "Veilig en binnen de regels", "ag2": "Welke gegevens wel en niet, de AVG en de AI Act in gewone taal.", "ag3h": "Goed vragen stellen", "ag3": "Oefenen met eigen taken: mails, verslagen, samenvattingen en analyses.", "ag4h": "Van taak naar proces", "ag4": "Waar zit het handwerk, en waar helpt AI wel en waar juist niet?", "ag5h": "Kiezen en vastleggen", "ag5": "Samen een top 3 toepassingen kiezen, met eigenaar en eerste stap.", "tv1h": "Basis", "tv1": "Intakegesprek, het dagdeel zelf en een samenvatting met jullie top 3 toepassingen.", "tv1p": "€ 1.750 excl. btw", "tv2h": "Op maat", "tv2": "Basis plus korte gesprekken met medewerkers vooraf, zodat we oefenen op hun echte taken.", "tv2p": "€ 2.450 excl. btw", "tr-cta": "Vraag de training aan", "a-label": "Aanpak", "a-h": "Technologie volgt het doel", "a-lead": "Er bestaat geen generieke oplossing. Elke organisatie heeft haar eigen processen, data en mensen. Daarom is elke opdracht maatwerk, en altijd een samenwerking.", "p1h": "De mens in de regie", "p1": "AI doet het voorwerk; mensen beoordelen, beslissen en houden het overzicht. Human in the loop, vanaf het ontwerp.", "p2h": "Eerst begrijpen waar het heen moet", "p2": "Doel, proces en uitzonderingen zijn helder voordat er iets wordt gebouwd.", "p3h": "End-to-end overzicht", "p3": "De hele keten in beeld, niet één los onderdeel optimaliseren ten koste van de rest.", "p4h": "Het juiste model voor elke taak", "p4": "Verschillende modellen en tools, gekozen op wat werkt, wat het kost en wat je organisatie aankan.", "p5h": "Altijd maatwerk", "p5": "Een oplossing die past bij jouw processen en ambitie.", "p6h": "Samen, met je eigen mensen", "p6": "We werken naast je team, zodat de kennis en het eigenaarschap in je organisatie blijven.", "c-label": "Verantwoord", "c-h": "Binnen de Europese regels", "c-lead": "Compliance nemen we mee vanaf de eerste stap. Zo voorkom je dat een goede oplossing later moet worden teruggedraaid.", "co1h": "AVG", "co1": "Alleen de gegevens die nodig zijn, met duidelijke afspraken over verwerking en bewaren.", "co2h": "EU AI Act", "co2": "Inzicht in de risicoklasse van een toepassing, documentatie en AI-geletterdheid van medewerkers.", "co3h": "Security", "co3": "Toegang op basis van rollen, logging en zo veel mogelijk binnen je eigen omgeving.", "co4h": "Governance", "co4": "Wie is eigenaar, wie keurt goed en hoe blijft het beheersbaar als het groeit.", "o-label": "Over Proficia", "o-h": "Van de werkvloer tot de directietafel", "oq": "“De meeste winst zit niet in de slimste technologie, maar in begrijpen hoe het werk echt gaat.”", "o1": "Proficia is opgericht door Erik van Setten. Hij heeft gewerkt in operations, management en directie, tot en met de rol van managing director. Daardoor kent hij het werk van alle kanten: de dagelijkse uitvoering, leidinggeven aan teams, stakeholdermanagement, strategie en het sturen van verandertrajecten.", "o2": "Die ervaring nemen we mee in elke opdracht: luisteren, de keten overzien en samen met de mensen die het werk doen tot een oplossing komen die blijft werken. Direct en eerlijk, ook als dat betekent dat AI ergens niet de beste keuze is.", "m1h": "Ervaring", "m1": "Van operations tot directie en MD", "m4h": "Sterk in", "m4": "Stakeholdermanagement, leiderschap en verandering", "m3h": "Vestiging", "li": "Bekijk het profiel van Erik op LinkedIn", "k-h": "Laten we kennismaken", "k-lead": "Vertel kort waar je mee bezig bent. We nemen binnen twee werkdagen contact met je op voor een vrijblijvend eerste gesprek.", "fl1": "Naam", "fl2": "Organisatie", "fl3": "E-mail", "fl4": "Telefoon (optioneel)", "fl5": "Onderwerp", "o1x": "Kennismaking", "o2x": "Strategie en richting", "o3x": "Procesoptimalisatie", "o4x": "Implementatie en automatisering", "o5x": "AI in de organisatie verankeren", "o6x": "Training AI in de praktijk", "fl6": "Bericht", "ph:msg": "Waar loop je tegenaan, of wat wil je bereiken?", "consent": "Je gegevens gebruiken we alleen om contact met je op te nemen over je vraag. Lees de <a href=\"privacy.html\">privacyverklaring</a>.", "send": "Verstuur bericht", "book": "Plan direct een afspraak", "k1": "Telefoon", "copy1": "Kopieer", "copy2": "Kopieer", "o7x": "Uitslag AI-quickscan bespreken", "foot": "KvK 42189233 · btw NL005570911B10", "priv": "Privacy", "f-label": "Het fundament", "f-h": "Goede AI begint onderaan", "f-lead": "Een goed resultaat bouw je op uit vaste bouwstenen, die op elkaar steunen. Zonder goede, gestructureerde data kun je geen goede uitkomst verwachten, hoe slim het model ook is. Daarom bouwen we altijd van onder naar boven.", "cap1": "Resultaat", "cap2": "Bouw van onder naar boven", "l5h": "Mensen en resultaat", "l5": "Betere beslissingen, minder handwerk en medewerkers die er graag mee werken.", "l4h": "AI en automatisering", "l4": "Het juiste model of de juiste tool per taak, met de mens in de loop en gekoppeld aan de systemen die je al gebruikt.", "l3h": "Processen", "l3": "Heldere, gestandaardiseerde werkwijzen. Een rommelig proces automatiseren levert sneller rommel op.", "l2h": "Data en kennis", "l2": "Het startpunt van elke toepassing: betrouwbare gegevens uit je eigen systemen, én de kennis die nu nog in hoofden zit, zoals werkwijzen, afspraken en uitzonderingen.", "l1h": "Governance, compliance en security", "l1": "Wie mag wat zien en beslissen, en hoe voldoe je aan de AVG en de AI Act? Deze laag draagt alles erboven.", "o-lead": "Daarna breng je het gecontroleerd en in kleine stappen naar buiten:", "so1h": "1. Binnen het eigen domein", "so1": "Eerst intern, met eigen data en eigen mensen.", "so2h": "2. Bewezen in de praktijk", "so2": "Naast de huidige werkwijze, tot het aantoonbaar klopt, gemeten aan vooraf afgesproken criteria.", "so3h": "3. Naar klanten en partners", "so3": "Pas dan richting buiten, stap voor stap en beheerst.", "o-after": "Daarna blijf je meten en bijsturen. Een AI-oplossing is nooit ‘af’.", "lpd-h": "Wat we doen", "lpd-l5": "Training, overdracht en meten of het werkt.", "lpv-h": "Voorbeeld", "lpv-l5": "Na drie maanden aantoonbaar minder handwerk, in uren per week, en een team dat zelf verbeteringen voorstelt.", "lpd-l4": "Per taak het juiste model of de juiste tool kiezen, koppelen aan je bestaande systemen, de mens in de loop houden.", "lpv-l4": "Facturen uit de mailbox automatisch laten uitlezen; een medewerker controleert en keurt goed.", "lpd-l3": "Processen uittekenen zoals ze echt lopen, knelpunten oplossen en standaardiseren.", "lpv-l3": "Een controle die op vijf manieren werd gedaan terugbrengen naar één vaste route, vóórdat er iets wordt geautomatiseerd.", "lpd-l2": "Bronnen in kaart brengen, de kwaliteit meten en de kennis uit hoofden vastleggen.", "lpv-l2": "De werkwijze van een vertrekkende collega vastleggen in een kennisbank die later een AI-collega gebruikt.", "lpd-l1": "Spelregels voor AI-gebruik, rollen en rechten, en toetsing aan de AVG en de AI Act.", "lpv-l1": "Een AI-beleid van één A4 dat iedereen kent, en een overzicht van alle AI-toepassingen met eigenaar.", "f-hint": "Klik op een laag voor wat erbij hoort en een voorbeeld.", "w-label": "Werkwijze", "w-h": "Klein beginnen, aantoonbaar opleveren", "w-lead": "Elke opdracht doorloopt dezelfde vier stappen. Zo weet je steeds waar je staat en wat het oplevert.", "s1h": "Begrijpen", "s1": "Het proces en de data vastleggen zoals ze werkelijk zijn, inclusief de uitzonderingen. Die kennis blijft in je organisatie.", "s2h": "Klein beginnen", "s2": "Eén proces kiezen met veel handwerk en een duidelijke winst, en daar een eerste versie voor maken.", "s3h": "Naast elkaar draaien", "s3": "De oplossing draait mee met de huidige werkwijze, tot de uitkomst weken achter elkaar klopt.", "s4h": "Overdragen", "s4": "Je team neemt het over, met een werkbeschrijving, training en een vaste plek voor de uitzonderingen.", "st1": "Stap 1", "st2": "Stap 2", "st3": "Stap 3", "st4": "Stap 4", "h-d-label": "Wat we doen", "h-d-h": "Van strategie tot dagelijkse praktijk", "h-d-lead": "AI is een middel, geen doel. Soms is een beter proces de grootste winst, soms een slimme automatisering.", "ts1": "Een heldere koers en een realistische roadmap, op directieniveau.", "more": "Lees meer →", "ts2": "Knelpunten oplossen en standaardiseren, ook zonder AI.", "ts3": "Oplossingen die werk overnemen, met de mens in de regie.", "ts4h": "Training AI in de praktijk", "ts4": "Een dagdeel waarin je team AI veilig en zinvol leert gebruiken.", "h-more-cases": "Meer voorbeelden →", "qb-b2": "Of plan een kennismaking", "qb-h": "Waar staat jouw organisatie?", "qb-p": "Acht korte vragen, direct je uitslag per laag van het fundament. Je antwoorden blijven in je eigen browser.", "qb-b1": "Start de quickscan", "pd-l": "Diensten", "pd-h": "Van strategie tot dagelijkse praktijk", "pd-p": "Vier manieren waarop we organisaties helpen, los of in samenhang. Altijd op maat en binnen de Europese regels.", "db-b2": "Doe eerst de quickscan", "db-h": "Benieuwd wat past bij jouw organisatie?", "db-p": "In een eerste gesprek kijken we waar de meeste winst zit. Vrijblijvend.", "db-b1": "Plan een kennismaking", "pa-l": "Aanpak", "pa-h": "Eerst het fundament, dan de techniek", "pa-p": "Hoe we werken: van onder naar boven bouwen, de mens in de regie, en klein beginnen tot het aantoonbaar werkt.", "ab-h": "Welke laag vraagt bij jou aandacht?", "ab-p": "De quickscan laat het in een paar minuten zien.", "ab-b1": "Start de quickscan", "pt-l": "Training", "pt-h": "AI in de praktijk", "pt-p": "Een dagdeel voor je team, met het eigen werk als oefenmateriaal en drie concrete toepassingen als resultaat.", "tr-label2": "Programma en prijs", "tr-h2": "Wat je krijgt", "tb-h": "Een training voor jouw team?", "tb-p": "Laat weten hoeveel mensen en wat jullie doen, dan stemmen we het programma af.", "tb-b1": "Vraag de training aan", "po-l": "Over Proficia", "po-h": "Van de werkvloer tot de directietafel", "po-p": "Proficia helpt organisaties met strategie, processen en verantwoorde AI. Opgericht door Erik van Setten, met ervaring van operations tot directie.", "o-label2": "Erik van Setten", "o-h2": "Wie je spreekt", "pq-l": "AI-quickscan", "pq-h": "Waar staat jouw organisatie?", "pq-p": "Acht korte vragen over de vijf lagen van het fundament. Je ziet direct waar je staat en wat een logische eerste stap is. Je antwoorden worden niet opgeslagen of verstuurd.", "qs-back": "← Vorige", "qs-r-l": "Je uitslag", "qs-c": "Bespreek je uitslag", "qs-again": "Opnieuw", "qs-note": "Dit is een eerste indicatie op basis van acht vragen, geen volledige analyse.", "nav1": "Diensten", "nav3": "Aanpak", "nav7": "Training", "nav5": "Over", "nav6": "Contact", "navqs": "AI-quickscan", "menu": "Menu", "n-eyebrow": "Strategie, processen en AI", "n-lede": "Proficia helpt organisaties om AI en procesverbetering zo in te richten dat het werk aantoonbaar sneller en beter verloopt. Van strategie tot een oplossing die in de praktijk draait, binnen de Europese regelgeving.", "n-cta2": "Of plan een kennismaking", "n-note": "Acht vragen, direct inzicht per laag. Kosteloos, en je antwoorden blijven in je eigen browser.", "n-qs-h": "Jouw uitslag per laag", "n-qs-ex": "Voorbeeld", "n-lv1": "Op weg", "n-lv2": "Begin", "n-lv3": "Sterk", "n-qs-f": "De uitslag laat zien waar je organisatie staat en welke laag als eerste aandacht vraagt.", "n-p-h": "Voorbeelden van toepassingen", "n-p1-l": "Softwarebedrijf in transport", "n-p1-p": "Een assistent die meerdere databases en bedrijfsprocessen samenbrengt, zodat medewerkers in gewone taal bij de juiste informatie komen. Het systeem leerde van het gebruik en werd daardoor steeds breder inzetbaar.", "n-yield": "Wat het oplevert", "n-p1-r": "Aanzienlijk minder tijd nodig voor het opzoeken van informatie en het voorbereiden van presentaties.", "n-p2-l": "Logistiek dienstverlener", "n-p2-h": "Financiële processen automatiseren", "n-p2-p": "Van het automatisch verwerken van inkoopfacturen en verkeersboetes tot het voorbereiden van boekingen. Eerst het proces vastleggen zoals het in de praktijk verloopt, daarna gericht automatiseren. De medewerker blijft controleren en goedkeuren.", "n-p2-r": "Minder handmatig werk en sneller overzicht van wat nog openstaat.", "n-r-l": "Onze rol", "n-r-h": "De kennis van een AI-specialist, zonder vacature", "n-r-p1": "Niet elke organisatie heeft ruimte voor een eigen AI-specialist. Proficia brengt die kennis in, in de omvang en voor de periode die bij je past.", "n-r-p2": "<b>We bepalen samen de richting en dragen de kennis over aan je eigen mensen.</b> Zo ligt het fundament er nu, en hoeft je organisatie over een of twee jaar niet onder druk om te schakelen.", "n-d-h": "Inzetbaar waar het nodig is", "n-d-p": "Van een koers op directieniveau tot het trainen van teams. Als los onderdeel of als samenhangend traject.", "n-d1": "Een onderbouwde koers en een haalbare roadmap, afgestemd met de directie.", "n-d2": "Knelpunten wegnemen en werkwijzen standaardiseren, ook waar AI niet de oplossing is.", "n-d3h": "Realisatie", "n-d3": "We bouwen de oplossing, of begeleiden je eigen team bij het bouwen.", "n-d4h": "Training", "n-d4": "Een dagdeel waarin je team leert AI veilig en doelgericht toe te passen.", "n-f-h": "AI is zo sterk als het fundament eronder", "n-f-p": "Zonder betrouwbare data en eenduidige processen levert ook het beste model weinig op. Daarom bouwen we van onder naar boven.", "n-f-a": "Bekijk de aanpak", "n-a-l": "Aanbod en prijzen", "n-a-h": "Van eerste gesprek tot oplossing", "n-a-p": "Elke stap heeft een duidelijk resultaat en een vooraf afgesproken prijs.", "n-a1h": "Introductiegesprek", "n-a1b": "Eerste stap", "n-a1pr": "Gratis", "n-a1s": "vrijblijvend", "n-a1": "Een verkennend gesprek over waar in je organisatie de meeste winst te behalen is, en of wij daarin iets kunnen betekenen.", "n-a1c": "Plan een introductie", "n-a2h": "Analyse", "n-a2pr": "Vaste prijs", "n-a2s": "vooraf afgesproken", "n-a2": "Een verdiepende analyse van processen en data, met als resultaat een onderbouwd plan en een prioritering van de kansen.", "n-a2c": "Bespreek de analyse", "n-a3h": "Training AI in de praktijk", "n-a3pr": "Vanaf € 1.750", "n-a3s": "excl. btw, 6 tot 12 deelnemers", "n-a3": "Een dagdeel op locatie, waarin deelnemers oefenen met hun eigen werk.", "n-a3c": "Bekijk de training", "n-a4h": "Maatwerk", "n-a4pr": "Op offerte", "n-a4s": "vaste prijs per stap", "n-a4": "Strategie, procesverbetering of de bouw en invoering van een oplossing.", "n-a4c": "Plan een kennismaking", "n-o-h": "Ervaring van werkvloer tot directie", "n-o-p1": "Onze achtergrond ligt in transport, supply chain en software, in functies van operatie tot directie. Daardoor spreken we de taal van de werkvloer en van de bestuurskamer.", "n-o-p2": "Je werkt rechtstreeks met de mensen die de oplossing ook realiseren.", "n-o-a": "Meer over Proficia", "n-s-l": "Samenwerking", "n-s-h": "Sterker met vaste partners", "n-s-p1": "AI staat niet los van de rest van je IT. Veel toepassingen die we vandaag kennen, worden de komende jaren anders ingezet of komen in een andere omgeving terecht.", "n-s-p2": "Daarom werkt Proficia samen met partners die ons aanvullen, onder meer een specialist in kantoorautomatisering. Zo sluit wat we bouwen aan op de systemen waar je organisatie dagelijks mee werkt.", "n-b-h": "Weten waar je organisatie staat?", "n-b-p": "Start met de quickscan, of plan een verkennend gesprek van een half uur.", "fw-l": "Zo werkt het", "fw-h": "AI die meeloopt met je operatie", "fw-p": "Het dagelijkse werk loopt gewoon door. Op de achtergrond neemt AI stap voor stap het routinewerk over, pas als het aantoonbaar klopt.", "fw-t1": "Het dagelijkse werk loopt door", "fw-in": "Werk komt binnen", "fw-out": "Werk is klaar", "fw-m1": "Medewerker doet alles zelf", "fw-m2": "Medewerker keurt goed", "fw-m3": "Alleen nog de uitzonderingen", "fw-w": "Draait mee op de achtergrond", "fw-w1": "Kijkt mee, neemt nog niets over", "fw-w2": "Doet het voorwerk, naast de huidige werkwijze", "fw-w3": "Verwerkt de routine, sneller en gelijkmatig", "fw-b": "Handwerk", "fw-b1": "Zoals het nu is", "fw-b2": "Wordt minder", "fw-b3": "Alleen wat aandacht vraagt", "fw-c1h": "Meekijken", "fw-c1": "We leggen vast hoe het werk in de praktijk verloopt. Er verandert nog niets aan de werkwijze.", "fw-c2h": "Meedraaien", "fw-c2": "De oplossing draait naast de huidige werkwijze. Een medewerker controleert en keurt goed.", "fw-c3h": "Overnemen wat bewezen werkt", "fw-c3": "De routine loopt vanzelf. Je mensen houden tijd over voor de uitzonderingen en voor de klant."};
-var MSG = {"nl": {"missing": "Vul je naam, e-mailadres en bericht in.", "mail": "Controleer je e-mailadres.", "sending": "Bezig met versturen…", "ok": "Dank je wel. Je bericht is verstuurd; we nemen binnen twee werkdagen contact met je op.", "err": "Versturen lukte niet. Mail of bel ons gerust direct via de gegevens hiernaast."}, "en": {"missing": "Please fill in your name, email address and message.", "mail": "Please check your email address.", "sending": "Sending…", "ok": "Thank you. Your message has been sent; we will get back to you within two working days.", "err": "Sending failed. Feel free to email or call us directly using the details alongside."}};
-var QS = {"q": [{"layer": "gov", "nl": "Zijn er afspraken over welke AI-tools medewerkers mogen gebruiken en welke gegevens erin mogen?", "en": "Are there agreements on which AI tools employees may use and which data may go into them?", "opts": [["Nee, nog niet", "No, not yet"], ["Mondeling, niet vastgelegd", "Verbally, not written down"], ["Vastgelegd, maar niet iedereen kent ze", "Written down, but not everyone knows them"], ["Vastgelegd en bij iedereen bekend", "Written down and known to everyone"]]}, {"layer": "gov", "nl": "Is duidelijk wie eigenaar is van data en AI-toepassingen, en wie goedkeurt?", "en": "Is it clear who owns data and AI applications, and who approves?", "opts": [["Nee", "No"], ["Deels, per afdeling verschillend", "Partly, it differs per department"], ["Grotendeels", "Largely"], ["Ja, vastgelegd", "Yes, written down"]]}, {"layer": "data", "nl": "Hoe betrouwbaar zijn de gegevens in jullie belangrijkste systemen?", "en": "How reliable is the data in your main systems?", "opts": [["Veel handwerk en correcties", "Lots of manual work and corrections"], ["Redelijk, met bekende gaten", "Reasonable, with known gaps"], ["Goed, op een paar uitzonderingen na", "Good, with a few exceptions"], ["Betrouwbaar en actueel", "Reliable and up to date"]]}, {"layer": "data", "nl": "Waar zit de kennis over hoe het werk echt gaat?", "en": "Where does the knowledge of how the work really gets done live?", "opts": [["Vooral in de hoofden van een paar mensen", "Mostly in the heads of a few people"], ["Deels vastgelegd, verspreid over plekken", "Partly written down, spread across places"], ["Grotendeels vastgelegd", "Largely written down"], ["Vastgelegd, actueel en vindbaar", "Written down, current and easy to find"]]}, {"layer": "proc", "nl": "Hoe gestandaardiseerd zijn jullie belangrijkste processen?", "en": "How standardised are your main processes?", "opts": [["Iedereen doet het op zijn eigen manier", "Everyone does it their own way"], ["Er is een lijn, met veel uitzonderingen", "There is a line, with many exceptions"], ["Grotendeels standaard", "Largely standard"], ["Standaard en beschreven", "Standard and documented"]]}, {"layer": "proc", "nl": "Hoeveel tijd gaat er naar overtypen, zoeken en controleren?", "en": "How much time goes into retyping, searching and checking?", "opts": [["Heel veel: dagelijks uren", "A lot: hours every day"], ["Flink: een paar uur per persoon per week", "Quite a bit: a few hours per person per week"], ["Beperkt", "Limited"], ["Vrijwel niets", "Hardly any"]]}, {"layer": "ai", "nl": "Hoe wordt AI nu gebruikt in jullie organisatie?", "en": "How is AI used in your organisation today?", "opts": [["Niet", "Not at all"], ["Individueel, op eigen initiatief", "Individually, on people’s own initiative"], ["In een paar teams, met afspraken", "In a few teams, with agreements"], ["Structureel, ingebouwd in processen", "Structurally, built into processes"]]}, {"layer": "ppl", "nl": "Hoe staan medewerkers tegenover AI?", "en": "How do employees feel about AI?", "opts": [["Onbekend of afwachtend", "Unfamiliar or wait-and-see"], ["Nieuwsgierig, maar onzeker", "Curious, but unsure"], ["Positief, met een paar voorlopers", "Positive, with a few front-runners"], ["Positief en actief betrokken", "Positive and actively involved"]]}], "lname": {"ppl": ["Mensen en resultaat", "People and results"], "ai": ["AI en automatisering", "AI and automation"], "proc": ["Processen", "Processes"], "data": ["Data en kennis", "Data and knowledge"], "gov": ["Governance, compliance en security", "Governance, compliance and security"]}, "advice": {"gov": {"h": ["Begin met spelregels", "Start with ground rules"], "p": ["Leg vast welke tools en welke gegevens wel en niet mogen, en wie beslist. Dat is snel geregeld, voorkomt risico’s en is de basis voor alles erboven. Een training is vaak de snelste start.", "Agree which tools and which data are and are not allowed, and who decides. It is quick to arrange, prevents risk and is the basis for everything above it. A training is often the fastest start."], "href": ["ai-training/", "ai-training/en.html"], "cta": ["Bekijk de training", "See the training"]}, "data": {"h": ["Breng data en kennis op orde", "Get your data and knowledge in order"], "p": ["Zonder betrouwbare gegevens en vastgelegde kennis levert ook het beste model geen goede uitkomst. Begin met vastleggen hoe het werk echt gaat, inclusief de uitzonderingen.", "Without reliable data and captured knowledge, even the best model will not give a good outcome. Start by capturing how the work really gets done, exceptions included."], "href": "diensten.html", "cta": ["Bekijk procesoptimalisatie", "See process optimisation"]}, "proc": {"h": ["Standaardiseer eerst één proces", "Standardise one process first"], "p": ["Kies één proces met veel handwerk en breng het terug naar één vaste route. Daar zit je eerste winst, en daarna wordt automatiseren eenvoudig.", "Choose one process with a lot of manual work and reduce it to one fixed route. That is your first gain, and automating becomes easy afterwards."], "href": "diensten.html", "cta": ["Bekijk procesoptimalisatie", "See process optimisation"]}, "ai": {"h": ["Je basis staat: begin klein met AI", "Your foundation is in place: start small with AI"], "p": ["Kies één proces met duidelijke winst en laat een eerste toepassing naast de huidige werkwijze draaien, tot de uitkomst aantoonbaar klopt.", "Choose one process with a clear gain and run a first application alongside the current way of working, until the outcome demonstrably works."], "href": "diensten.html", "cta": ["Bekijk implementatie", "See implementation"]}, "ppl": {"h": ["Neem je mensen mee", "Bring your people along"], "p": ["De techniek is het probleem niet. Een training met voorbeelden uit het eigen werk maakt van twijfel gebruik, en levert meteen ideeën op.", "Technology is not the issue. A training with examples from their own work turns doubt into use, and produces ideas straight away."], "href": ["ai-training/", "ai-training/en.html"], "cta": ["Bekijk de training", "See the training"]}}, "levels": [{"max": 35, "name": ["Startpunt", "Starting point"], "p": ["De basis vraagt eerst aandacht. Goed nieuws: daar is ook de meeste winst te halen.", "The foundation needs attention first. The good news: that is also where the biggest gain is."]}, {"max": 60, "name": ["Fundament leggen", "Laying the foundation"], "p": ["Er staat iets, maar er zijn duidelijke gaten. Dicht die eerst, dan wordt AI een versneller in plaats van een risico.", "Something is in place, but there are clear gaps. Close those first, and AI becomes an accelerator instead of a risk."]}, {"max": 80, "name": ["Klaar om op te bouwen", "Ready to build"], "p": ["Een goede basis. Je kunt gericht beginnen met de eerste toepassingen.", "A good foundation. You can start purposefully with the first applications."]}, {"max": 101, "name": ["Klaar om op te schalen", "Ready to scale"], "p": ["Sterk. De vraag is nu hoe je het breder en structureel inzet.", "Strong. The question now is how to apply it more broadly and structurally."]}]};
+var EN = {
+  "skip": "Skip to content",
+  "nav1": "Services", "nav3": "Approach", "nav7": "Training", "nav5": "About", "nav6": "Contact", "navqs": "AI quick scan", "menu": "Menu",
+  "h1a": "AI where it can.",
+  "h1b": "People where it matters.",
+  "lede": "Proficia sets up AI and process improvement so that work demonstrably gets faster and better. Step by step, alongside your current way of working and within European regulations.",
+  "cta": "Schedule an introduction",
+  "qs": "Take the AI quick scan",
+  "cta-fine": "An introduction takes half an hour and is free of charge.",
+  "wb-h": "AI that runs alongside your operation",
+  "wb-p": "Day-to-day work simply continues. AI takes over routine work step by step, only once it demonstrably works.",
+  "wb-legend": "Choose a phase",
+  "ph1": "Observe", "ph2": "Run alongside", "ph3": "Take over",
+  "wb-note": "For illustration. Which work AI takes over depends on your own processes.",
+  "p-h": "In practice",
+  "p1-l": "Software company in transport",
+  "p1-h": "An internal AI colleague",
+  "p1-p": "An assistant that brings several databases and business processes together, so employees reach the right information in plain language. The system learned from use and became more widely applicable over time.",
+  "yield": "What it delivers",
+  "p1-r": "Considerably less time needed to look up information and prepare presentations.",
+  "p2-l": "Logistics service provider",
+  "p2-h": "Automating financial processes",
+  "p2-p": "From processing purchase invoices and traffic fines to preparing bookings. First capture the process as it runs in practice, then automate selectively. The employee keeps checking and approving.",
+  "p2-r": "Less manual work and a faster overview of what is still open.",
+  "d-h": "Deployable where it is needed",
+  "d-p1": "From a course at executive level to training teams. As a separate part or as a coherent programme.",
+  "d-p2": "Not every organisation has room for its own AI specialist. We bring in that knowledge for as long as needed, and transfer it to your own people.",
+  "d1h": "Strategy and direction",
+  "d1": "A well-founded course and a feasible roadmap, aligned with the board.",
+  "d2h": "Process optimisation",
+  "d2": "Removing bottlenecks and standardising ways of working, also where AI is not the answer.",
+  "d3h": "Realisation",
+  "d3": "We build the solution, or guide your own team in building it.",
+  "d4h": "Training",
+  "d4": "A half-day session in which your team learns to apply AI safely and purposefully.",
+  "a-h": "From first conversation to solution",
+  "a-p": "Every step has a clear result and a price agreed in advance.",
+  "a1h": "Introductory conversation",
+  "a1": "An exploratory conversation about where in your organisation the biggest gain lies, and whether we can contribute to it.",
+  "a1pr": "Free", "a1s": "No obligation", "a1c": "Schedule an introduction",
+  "a2h": "Analysis",
+  "a2": "An in-depth analysis of processes and data, resulting in a well-founded plan and a prioritisation of opportunities.",
+  "a2pr": "Fixed price", "a2s": "Agreed in advance", "a2c": "Discuss the analysis",
+  "a3h": "Training: AI in practice",
+  "a3": "A half-day session on site, in which participants practise on their own work.",
+  "a3pr": "From € 1,750", "a3s": "Excl. VAT, 6 to 12 participants", "a3c": "See the training",
+  "a4h": "Tailored work",
+  "a4": "Strategy, process improvement or building and introducing a solution.",
+  "a4pr": "On quotation", "a4s": "Fixed price per step", "a4c": "Request a quotation",
+  "o-h": "Experience from shop floor to boardroom",
+  "o-p1": "Our background is in transport, supply chain and software, in roles from operations to board level. We speak the language of both the shop floor and the boardroom.",
+  "o-p2": "You work directly with the people who also build the solution.",
+  "o-p3": "AI does not stand apart from the rest of your IT. That is why we work with regular partners, including a specialist in office IT. This way what we build connects to the systems your organisation works with every day.",
+  "o-a": "More about Proficia",
+  "b-h": "Want to know where your organisation stands?",
+  "b-p": "Schedule an exploratory conversation of half an hour, or start with the quick scan.",
+  "l-h": "The quick scan shows where you stand on each layer",
+  "l5": "People and results", "l4": "AI and automation", "l3": "Processes", "l2": "Data and knowledge", "l1": "Governance, compliance and security",
+  "l-f": "Eight questions, free of charge. Your answers stay in your own browser.",
+  "foot": "Chamber of Commerce 42189233 · VAT NL005570911B10",
+  "priv": "Privacy"
+};
+var TITLE = { nl: document.title, en: "Proficia · Strategy, processes and AI" };
+var NL = {};
+document.querySelectorAll('[data-i]').forEach(function(el){ if (!(el.dataset.i in NL)) NL[el.dataset.i] = el.innerHTML; });
+
 var lang = 'nl';
 var onLang = [];
-// menu: Training gaat naar de landingspagina in de gekozen taal
+// links met een Engelse variant (de training) volgen de gekozen taal
 onLang.push(function(){ document.querySelectorAll('a[data-href-en]').forEach(function(a){ if (!a.dataset.hrefNl) a.dataset.hrefNl = a.getAttribute('href'); a.setAttribute('href', lang === 'en' ? a.dataset.hrefEn : a.dataset.hrefNl); }); });
-function track(n, d){ try { if (window.umami) umami.track(n, d); } catch(e){} }
 function setLang(l){
   lang = l;
   var d = l === 'en' ? EN : NL;
   document.querySelectorAll('[data-i]').forEach(function(el){ var v = d[el.dataset.i]; if (v) el.innerHTML = v; });
-  document.querySelectorAll('[data-ph]').forEach(function(el){ var v = d['ph:' + el.dataset.ph]; if (v) el.placeholder = v; });
   document.documentElement.lang = l;
+  document.title = TITLE[l];
   document.getElementById('btn-nl').setAttribute('aria-pressed', l === 'nl');
   document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
   try { localStorage.setItem('proficia-lang', l); } catch(e){}
@@ -650,153 +658,143 @@ document.querySelectorAll('.lang button').forEach(function(b){
 
 // mobiel menu
 var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+function closeMenu(){ menu.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
 mb.addEventListener('click', function(){
-  var open = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', open);
+  var open = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', String(open));
 });
-menu.addEventListener('click', function(e){ if (e.target.closest('a')) { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+menu.addEventListener('click', function(e){ if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); mb.focus(); } });
 
-// zachte entree
-var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-var rv = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !reduce) {
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-  rv.forEach(function(el){ io.observe(el); });
-} else { rv.forEach(function(el){ el.classList.add('in'); }); }
+// werkbak: AI neemt stap voor stap werk over
+(function(){
+  var T = function(o){ return o[lang === 'en' ? 1 : 0]; };
+  var work = [
+    [["Inkoopfactuur", "Purchase invoice"], "F-24-0871"],
+    [["Vrachtbrief", "Consignment note"], "CMR 55120"],
+    [["Verkeersboete", "Traffic fine"], "CJIB 3391", ["Kenteken onbekend", "Unknown number plate"]],
+    [["Order", "Order"], "O-7715"],
+    [["Inkoopfactuur", "Purchase invoice"], "F-24-0872"],
+    [["Boeking", "Journal entry"], "JP 204"],
+    [["Klantvraag", "Customer query"], "Ticket 1182", ["Wil iemand spreken", "Wants to talk to someone"]],
+    [["Creditnota", "Credit note"], "C-24-112"],
+    [["Inkoopfactuur", "Purchase invoice"], "F-24-0873"],
+    [["Vrachtbrief", "Consignment note"], "CMR 55121"],
+    [["Order", "Order"], "O-7716"],
+    [["Verkeersboete", "Traffic fine"], "CJIB 3392"],
+    [["Boeking", "Journal entry"], "JP 205"],
+    [["Inkoopfactuur", "Purchase invoice"], "F-24-0874", ["Bedrag wijkt af", "Amount differs"]],
+    [["Klantvraag", "Customer query"], "Ticket 1183"],
+    [["Order", "Order"], "O-7717"],
+    [["Vrachtbrief", "Consignment note"], "CMR 55122"],
+    [["Creditnota", "Credit note"], "C-24-113"],
+    [["Inkoopfactuur", "Purchase invoice"], "F-24-0875"],
+    [["Verkeersboete", "Traffic fine"], "CJIB 3393"],
+    [["Inkoopfactuur", "Purchase invoice"], "F-24-0876", ["Nieuwe leverancier", "New supplier"]],
+    [["Boeking", "Journal entry"], "JP 206"],
+    [["Klantvraag", "Customer query"], "Ticket 1184"],
+    [["Order", "Order"], "O-7718"]
+  ];
+  var states = { s1: ["Medewerker", "Employee"], s2: ["Ter controle", "For review"], s3: ["Verwerkt", "Processed"] };
+  var phases = {
+    1: { title: ["Meekijken", "Observe"], desc: ["We leggen vast hoe het werk in de praktijk verloopt. Er verandert nog niets aan de werkwijze.", "We capture how the work runs in practice. Nothing changes in the way of working yet."] },
+    2: { title: ["Meedraaien", "Run alongside"], desc: ["De oplossing draait naast de huidige werkwijze. Een medewerker controleert en keurt goed.", "The solution runs alongside the current way of working. An employee checks and approves."] },
+    3: { title: ["Overnemen wat bewezen werkt", "Take over what is proven"], desc: ["De routine loopt vanzelf. Je mensen houden tijd over voor de uitzonderingen en voor de klant.", "The routine runs by itself. Your people have time left for the exceptions and for the customer."] }
+  };
 
-// interactief fundament
-document.querySelectorAll('.layer[aria-controls]').forEach(function(l){
-  function toggle(){
-    var p = document.getElementById(l.getAttribute('aria-controls')), open = l.getAttribute('aria-expanded') === 'true';
-    document.querySelectorAll('.layer[aria-expanded="true"]').forEach(function(o){ if (o !== l) { o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; } });
-    l.setAttribute('aria-expanded', String(!open)); p.hidden = open;
-  }
-  l.addEventListener('click', toggle);
-  l.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-});
+  var panel = document.querySelector('.werkbak');
+  var list = panel.querySelector('.tiles');
+  var radios = Array.prototype.slice.call(panel.querySelectorAll('input[name="fase"]'));
+  var status = panel.querySelector('#wb-status');
+  var titleEl = panel.querySelector('.phase-title');
+  var descEl = panel.querySelector('.phase-desc');
+  var countEl = panel.querySelector('.count');
 
-// tijdlijn
-var tl = document.getElementById('timeline');
-if (tl) {
-  var steps = tl.querySelectorAll('li'), prog = tl.querySelector('.prog');
-  function tlUpdate(){
-    var r = tl.getBoundingClientRect(), vh = innerHeight;
-    var f = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-    if (reduce) f = 1;
-    var n = Math.max(1, Math.ceil(f * steps.length - 0.01));
-    if (f === 0) n = 0;
-    steps.forEach(function(s, i){ s.classList.toggle('on', i < n); });
-    var pct = n ? ((n - 1) / (steps.length - 1)) * 100 : 0;
-    if (innerWidth <= 760) { prog.style.height = pct + '%'; prog.style.width = ''; } else { prog.style.width = pct + '%'; prog.style.height = ''; }
-  }
-  addEventListener('scroll', tlUpdate, { passive: true }); addEventListener('resize', tlUpdate); tlUpdate();
-}
-
-// contact
-if (BOOKING_URL) { var bk = document.getElementById('book'); if (bk) { bk.href = BOOKING_URL; bk.hidden = false; } }
-document.querySelectorAll('.copy').forEach(function(b){
-  b.addEventListener('click', function(){
-    var el = document.getElementById(b.dataset.copy), tx = el.textContent, orig = b.textContent;
-    function done(){ b.textContent = lang === 'en' ? 'Copied' : 'Gekopieerd'; setTimeout(function(){ b.textContent = orig; }, 1600); }
-    try { navigator.clipboard.writeText(tx).then(done, function(){ sel(el); }); } catch(e){ sel(el); }
-  });
-});
-function sel(el){ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
-var form = document.getElementById('cform');
-if (form) {
-  var qp = new URLSearchParams(location.search);
-  if (qp.get('onderwerp')) { var so = form.onderwerp.querySelector('option[value="' + qp.get('onderwerp') + '"]'); if (so) form.onderwerp.value = qp.get('onderwerp'); }
-  try { var qr = sessionStorage.getItem('proficia-qs'); if (qr && qp.get('onderwerp') === 'Quickscan' && !form.bericht.value) form.bericht.value = qr; } catch(e){}
-  var st = document.getElementById('f-status'), btn = document.getElementById('f-send');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var m = MSG[lang];
-    var name = form.naam.value.trim(), mail = form.email.value.trim(), msg = form.bericht.value.trim();
-    st.className = 'status';
-    if (!name || !mail || !msg) { st.textContent = m.missing; st.classList.add('err'); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { st.textContent = m.mail; st.classList.add('err'); return; }
-    if (form._honey.value) return;
-    btn.disabled = true; st.textContent = m.sending;
-    var data = { naam: name, organisatie: form.organisatie.value.trim(), email: mail, telefoon: form.telefoon.value.trim(),
-      onderwerp: form.onderwerp.value, bericht: msg, taal: lang,
-      _subject: 'Nieuw bericht via proficia.nl: ' + form.onderwerp.value, _replyto: mail, _template: 'table', _captcha: 'false' };
-    var gas = FORM_ENDPOINT.indexOf('script.google.com') > -1;
-    if (gas) data._honey = form._honey.value;
-    fetch(FORM_ENDPOINT, { method: 'POST', headers: gas ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || j.success === 'false' || j.success === false) throw new Error('fail'); }); })
-      .then(function(){ st.textContent = m.ok; st.classList.add('ok'); track('Contactformulier verstuurd', { onderwerp: form.onderwerp.value }); form.reset(); })
-      .catch(function(){ st.textContent = m.err; st.classList.add('err'); })
-      .then(function(){ btn.disabled = false; });
-  });
-}
-
-// quickscan
-var qsEl = document.getElementById('qs');
-if (qsEl) {
-  var qsDone = false, ans = [], cur = 0, ORDER = ['ppl', 'ai', 'proc', 'data', 'gov'];
-  var $ = function(id){ return document.getElementById(id); };
-  function L(o){ return o[lang === 'en' ? 1 : 0] !== undefined ? o[lang === 'en' ? 1 : 0] : o[lang]; }
-  function renderQ(){
-    var q = QS.q[cur];
-    $('qs-q').hidden = false; $('qs-res').hidden = true;
-    $('qs-prog').style.width = (cur / QS.q.length * 100) + '%';
-    $('qs-count').textContent = (lang === 'en' ? 'Question ' : 'Vraag ') + (cur + 1) + (lang === 'en' ? ' of ' : ' van ') + QS.q.length;
-    $('qs-title').textContent = q[lang];
-    $('qs-layer').textContent = (lang === 'en' ? 'Layer: ' : 'Laag: ') + L(QS.lname[q.layer]);
-    var box = $('qs-opts'); box.innerHTML = '';
-    q.opts.forEach(function(o, i){
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = L(o);
-      b.setAttribute('aria-pressed', ans[cur] === i);
-      b.addEventListener('click', function(){ if (cur === 0 && ans.length === 0) track('Quickscan gestart'); ans[cur] = i; if (cur < QS.q.length - 1) { cur++; renderQ(); } else { renderRes(); } });
-      box.appendChild(b);
+  function renderTiles(){
+    list.setAttribute('aria-label', lang === 'en' ? 'Incoming work, example' : 'Binnenkomend werk, voorbeeld');
+    list.innerHTML = '';
+    work.forEach(function(w, i){
+      var li = document.createElement('li');
+      li.className = 'tile' + (w[2] ? ' x' : '');
+      li.style.setProperty('--i', i);
+      li.innerHTML =
+        '<span class="t-type">' + T(w[0]) + '</span>' +
+        '<span class="t-id">' + w[1] + '</span>' +
+        '<span class="t-state">' +
+          '<span class="s1">' + T(states.s1) + '</span>' +
+          '<span class="s2">' + T(states.s2) + '</span>' +
+          '<span class="s3">' + T(states.s3) + '</span>' +
+          (w[2] ? '<span class="s3x">' + T(w[2]) + '</span>' : '') +
+        '</span>';
+      list.appendChild(li);
     });
-    $('qs-back').disabled = cur === 0;
   }
-  function scores(){
-    var s = {}, c = {};
-    QS.q.forEach(function(q, i){ s[q.layer] = (s[q.layer] || 0) + (ans[i] || 0); c[q.layer] = (c[q.layer] || 0) + 3; });
-    var out = {}; ORDER.forEach(function(k){ out[k] = Math.round(s[k] / c[k] * 100); });
-    return out;
+
+  function visibleTiles(){ return Array.prototype.filter.call(list.children, function(li){ return li.offsetParent !== null; }); }
+
+  function countText(phase){
+    var tiles = visibleTiles();
+    var total = tiles.length;
+    var x = tiles.filter(function(li){ return li.classList.contains('x'); }).length;
+    if (lang === 'en') {
+      if (phase === 1) return 'All ' + total + ' items pass through the hands of an employee. AI observes.';
+      if (phase === 2) return 'AI prepares all ' + total + ' items. An employee approves each one.';
+      return 'AI processes ' + (total - x) + ' items. ' + x + ' exceptions go to an employee.';
+    }
+    if (phase === 1) return 'Alle ' + total + ' werkstukken gaan door de handen van een medewerker. AI kijkt mee.';
+    if (phase === 2) return 'AI bereidt alle ' + total + ' werkstukken voor. Een medewerker keurt elk stuk goed.';
+    return 'AI verwerkt ' + (total - x) + ' werkstukken. ' + x + ' uitzonderingen gaan naar een medewerker.';
   }
-  function renderRes(){
-    var sc = scores(), tot = 0; ORDER.forEach(function(k){ tot += sc[k]; }); tot = Math.round(tot / ORDER.length);
-    $('qs-q').hidden = true; $('qs-res').hidden = false; $('qs-prog').style.width = '100%';
-    var lv = QS.levels.filter(function(x){ return tot < x.max; })[0];
-    $('qs-level').textContent = L(lv.name) + ' · ' + tot + '%';
-    $('qs-levelp').textContent = L(lv.p);
-    var bars = $('qs-bars'); bars.innerHTML = '';
-    ORDER.forEach(function(k){
-      var d = document.createElement('div'); d.className = 'qs-bar' + (k === 'gov' ? ' base' : '');
-      d.innerHTML = '<b></b><span class="track"><i></i></span><em></em>';
-      d.querySelector('b').textContent = L(QS.lname[k]); d.querySelector('em').textContent = sc[k] + '%';
-      bars.appendChild(d);
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.querySelector('i').style.width = sc[k] + '%'; }); });
+
+  var current = 1;
+  function setPhase(phase){
+    current = phase;
+    panel.dataset.phase = String(phase);
+    radios[phase - 1].checked = true;
+    titleEl.textContent = T(phases[phase].title);
+    descEl.textContent = T(phases[phase].desc);
+    countEl.textContent = countText(phase);
+  }
+
+  // Eén georkestreerd moment: als de werkbak in beeld komt, loopt hij één keer door de drie fasen.
+  // Elke interactie stopt dat. Bij verminderde beweging staat meteen de eindstand er.
+  var timers = [];
+  function stopAuto(){ timers.forEach(clearTimeout); timers.length = 0; }
+
+  radios.forEach(function(r){
+    r.addEventListener('change', function(){
+      stopAuto();
+      status.setAttribute('aria-live', 'polite');
+      setPhase(Number(r.value));
     });
-    // zwakste laag, bij gelijke stand de laag die het laagst in het fundament ligt
-    var weak = ORDER.slice().reverse().reduce(function(a, k){ return sc[k] < sc[a] ? k : a; }, 'gov');
-    var adv = QS.advice[weak];
-    $('qs-adv-h').textContent = L(adv.h); $('qs-adv-p').textContent = L(adv.p);
-    $('qs-adv-a').textContent = L(adv.cta); $('qs-adv-a').href = Array.isArray(adv.href) ? L(adv.href) : adv.href;
-    var txt = (lang === 'en' ? 'My AI quick scan result: ' : 'Mijn uitslag van de AI-quickscan: ') + L(lv.name) + ' (' + tot + '%).\n' +
-      ORDER.slice().reverse().map(function(k){ return '- ' + L(QS.lname[k]) + ': ' + sc[k] + '%'; }).join('\n') + '\n\n' +
-      (lang === 'en' ? 'I would like to discuss this.' : 'Ik bespreek dit graag.');
-    try { sessionStorage.setItem('proficia-qs', txt); } catch(e){}
-    if (!qsDone) { qsDone = true; track('Quickscan afgerond', { niveau: lv.name[0], score: tot, zwakste: weak }); }
-    $('qs-res').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  addEventListener('resize', function(){ countEl.textContent = countText(current); });
+  onLang.push(function(){ renderTiles(); setPhase(current); });
+
+  renderTiles();
+  setPhase(1);
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    setPhase(3);
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      if (!entries.some(function(e){ return e.isIntersecting; })) return;
+      io.disconnect();
+      timers.push(setTimeout(function(){ setPhase(2); }, 1400));
+      timers.push(setTimeout(function(){ setPhase(3); }, 3600));
+    }, { threshold: 0.45 });
+    io.observe(list);
   }
-  $('qs-back').addEventListener('click', function(){ if (cur > 0) { cur--; renderQ(); } });
-  $('qs-again').addEventListener('click', function(){ ans = []; cur = 0; qsDone = false; renderQ(); });
-  onLang.push(function(){ if (!$('qs-res').hidden) renderRes(); else renderQ(); });
-  renderQ();
-}
+})();
 
 // oude links naar de scrollpagina doorsturen
 var OLD = {'#diensten':'diensten.html','#praktijk':'diensten.html#praktijk','#fundament':'aanpak.html#fundament','#aanpak':'aanpak.html','#werkwijze':'aanpak.html#werkwijze','#compliance':'aanpak.html#compliance','#training':'ai-training/','#over':'over.html','#contact':'over.html#contact'};
-if (!document.getElementById('cform') && OLD[location.hash] && /(^\/$|index\.html$)/.test(location.pathname)) location.replace(OLD[location.hash]);
+if (OLD[location.hash] && /(^\/$|index\.html$)/.test(location.pathname)) location.replace(OLD[location.hash]);
 var start = 'nl';
 try { start = localStorage.getItem('proficia-lang') || 'nl'; } catch(e){}
 if (location.hash === '#en') start = 'en';
 if (start === 'en') setLang('en');
 </script>
-
 </body>
 </html>
