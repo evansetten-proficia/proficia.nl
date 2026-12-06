@@ -614,7 +614,7 @@ if (qsEl) {
 }
 
 // oude links naar de scrollpagina doorsturen
-var OLD = {'#diensten':'diensten.html','#praktijk':'diensten.html#praktijk','#fundament':'aanpak.html#fundament','#aanpak':'aanpak.html','#werkwijze':'aanpak.html#werkwijze','#compliance':'aanpak.html#compliance','#training':'training.html','#over':'over.html','#contact':'over.html#contact'};
+var OLD = {'#diensten':'diensten.html','#praktijk':'diensten.html#praktijk','#fundament':'aanpak.html#fundament','#aanpak':'aanpak.html','#werkwijze':'aanpak.html#werkwijze','#compliance':'aanpak.html#compliance','#training':'ai-training/','#over':'over.html','#contact':'over.html#contact'};
 if (!document.getElementById('cform') && OLD[location.hash] && /(^\/$|index\.html$)/.test(location.pathname)) location.replace(OLD[location.hash]);
 var start = 'nl';
 try { start = localStorage.getItem('proficia-lang') || 'nl'; } catch(e){}
