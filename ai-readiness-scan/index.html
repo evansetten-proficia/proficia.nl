@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Readiness Scan · Proficia</title>
+<meta name="description" content="Weten waar AI in je bedrijf loont. Binnen drie weken een adviesrapport met per kans de tijdwinst, besparing, investering en terugverdientijd.">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f6f8f6">
+<link rel="canonical" href="https://proficia.nl/ai-readiness-scan/">
+<link rel="alternate" hreflang="nl" href="https://proficia.nl/ai-readiness-scan/">
+<link rel="alternate" hreflang="en" href="https://proficia.nl/ai-readiness-scan/en.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="AI Readiness Scan · Proficia">
+<meta property="og:description" content="Weten waar AI in je bedrijf loont. Binnen drie weken een adviesrapport met per kans de tijdwinst, besparing, investering en terugverdientijd.">
+<meta property="og:url" content="https://proficia.nl/ai-readiness-scan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://proficia.nl/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F8F6;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --ink-2: #475467;
+    --line: #DDE4E0;
+    --green: #10B981;
+    --green-ink: #047857;
+    --mint: #DDF5EA;
+
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+    --wrap: 1240px;
+    --pad: clamp(20px, 5vw, 64px);
+    --section: clamp(72px, 10vw, 136px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip { position: absolute; left: 12px; top: -48px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  /* Buttons and links */
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+    padding: 15px 24px;
+    border-radius: 6px;
+    transition: background-color .15s ease;
+  }
+  .btn:hover { background: var(--green-ink); }
+  .btn-small { padding: 10px 16px; font-size: 1rem; }
+  .link {
+    color: var(--green-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link:hover { text-decoration-thickness: 2px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  .fine { font-size: .9375rem; color: var(--ink-2); }
+
+  /* Header */
+  .site-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-block: 22px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1.25rem; letter-spacing: -.005em; }
+  .brand svg { width: 30px; height: auto; }
+  .site-nav { display: flex; gap: 28px; margin-left: auto; }
+  .site-nav a { text-decoration: none; color: var(--ink-2); font-size: 1rem; }
+  .site-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .lang-switch { color: var(--ink-2); font-size: 1rem; text-decoration: none; }
+  .lang-switch:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) { .site-nav { display: none; } .lang-switch { margin-left: auto; } }
+  @media (max-width: 480px) { .site-head .btn-small { display: none; } }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 48px clamp(40px, 6vw, 88px);
+    align-items: center;
+    padding-top: clamp(40px, 7vw, 96px);
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 4.6vw, 3.875rem);
+    line-height: 1.06;
+    letter-spacing: -.016em;
+  }
+  .hero h1 span { display: block; }
+  .hero h1 span + span { color: var(--ink-2); }
+  .hero .lead { margin-top: 24px; font-size: clamp(1.125rem, 1.5vw, 1.25rem); line-height: 1.55; max-width: 34em; }
+  .hero .actions { margin-top: 32px; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 6px 40px;
+    margin: 36px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .facts dt { font-size: .9375rem; color: var(--ink-2); }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+  @media (max-width: 1000px) { .hero { grid-template-columns: 1fr; } }
+  @media (max-width: 540px) { .facts { grid-template-columns: 1fr 1fr; gap: 14px 24px; } }
+
+  /* The take-home sheet: the one bold element */
+  .sheet {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: clamp(22px, 3vw, 36px);
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(15, 23, 42, .28);
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .sheet-head p { font-size: .9375rem; color: var(--ink-2); }
+  .sheet-head .tag { font-size: .875rem; font-weight: 600; color: var(--green-ink); background: var(--mint); padding: 2px 10px; border-radius: 99px; }
+  .sheet h2 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.2; margin-top: 6px; }
+  .sheet ol { list-style: none; margin: 20px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .sheet li {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0 12px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet .rank { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1; color: var(--green-ink); font-variant-numeric: lining-nums; }
+  .sheet h3 { font-size: 1.1875rem; line-height: 1.3; }
+  .sheet dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; margin: 10px 0 0; }
+  .sheet dt { font-size: .875rem; color: var(--ink-2); }
+  .sheet dd { margin: 0; font-size: 1rem; line-height: 1.4; }
+  .sheet-foot { margin-top: 16px; }
+  @media (max-width: 480px) { .sheet dl { grid-template-columns: 1fr; } }
+
+  /* Rows are written onto the sheet one by one, once, when it comes into view. */
+  .js .sheet li { opacity: 0; clip-path: inset(0 100% 0 0); }
+  .js .sheet li.on {
+    opacity: 1; clip-path: inset(0 0 0 0);
+    transition: opacity .3s ease, clip-path .7s cubic-bezier(.2, .7, .2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .sheet li { opacity: 1; clip-path: none; transition: none; }
+    .btn { transition: none; }
+  }
+
+  /* Sections */
+  .section { padding-top: var(--section); }
+  .section h2.big, .split h2 {
+    font-size: clamp(2rem, 3.4vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -.01em;
+  }
+  .section-head p { margin-top: 14px; color: var(--ink-2); max-width: 52ch; }
+
+  /* Programme: a real sequence, so it is numbered */
+  .steps {
+    list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 28px;
+    counter-reset: step;
+  }
+  .steps li { position: relative; padding-top: 52px; counter-increment: step; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    font-weight: 600; font-size: 1rem;
+    z-index: 1;
+  }
+  .steps li::after {
+    content: "";
+    position: absolute; top: 18px; left: 36px; right: -28px;
+    border-top: 1.5px solid var(--ink);
+  }
+  .steps li:last-child::after { display: none; }
+  .steps li:last-child::before { background: var(--green); border-color: var(--green); }
+  .steps h3 { font-size: 1.25rem; line-height: 1.25; }
+  .steps p { margin-top: 8px; color: var(--ink-2); font-size: 1.0625rem; }
+  .steps li:last-child p { color: var(--ink); }
+
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .steps li { padding: 4px 0 32px 56px; }
+    .steps li::after { top: 36px; bottom: 0; left: 18px; right: auto; border-top: 0; border-left: 1.5px solid var(--ink); }
+    .steps li:last-child { padding-bottom: 0; }
+  }
+
+  /* Split layout */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .split-body p { max-width: 60ch; }
+  .split-body p + p { margin-top: 18px; }
+  .split-body .lead { font-family: var(--serif); font-weight: 500; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.4; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+  /* Variants */
+  .compare-wrap { margin-top: clamp(32px, 4vw, 48px); overflow-x: auto; }
+  .compare { width: 100%; border-collapse: collapse; min-width: 320px; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .compare thead th { border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
+  .compare thead th:first-child { width: 52%; }
+  .compare .variant { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2; display: block; }
+  .compare .price { display: block; margin-top: 4px; font-family: var(--serif); font-weight: 500; font-size: 1.25rem; font-variant-numeric: lining-nums; }
+  .compare .vat { display: block; font-size: .9375rem; font-weight: 400; color: var(--ink-2); font-family: var(--sans); }
+  .compare tbody th { font-weight: 400; padding-right: 32px; }
+  .compare td { padding-left: 16px; }
+  .compare thead th + th { padding-left: 16px; }
+  .compare .yes svg { width: 22px; height: 22px; color: var(--green-ink); display: block; }
+  .compare .no { color: var(--ink-2); }
+  .compare tfoot td { border-bottom: 0; padding-top: 24px; }
+  .compare .lbl-short { display: none; }
+  @media (max-width: 600px) {
+    .compare thead th:first-child { width: auto; }
+    .compare .variant { font-size: 1.25rem; }
+    .compare .price { font-size: 1.0625rem; }
+    .compare tbody th { padding-right: 12px; font-size: 1rem; }
+    .compare td, .compare thead th + th { padding-left: 10px; }
+    .compare .lbl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .compare .lbl-short { display: inline; }
+  }
+
+  /* Closing */
+  .closing {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px clamp(32px, 6vw, 96px);
+    align-items: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(28px, 5vw, 64px);
+  }
+  .closing h2 { font-size: clamp(2rem, 3.6vw, 2.875rem); line-height: 1.12; letter-spacing: -.012em; }
+  .closing .closing-text { margin-top: 16px; max-width: 46ch; color: var(--ink-2); }
+  .closing .actions { margin-top: 28px; }
+  .closing .aside { border-left: 3px solid var(--green); padding-left: 18px; }
+  .closing .aside p + p { margin-top: 8px; }
+  @media (max-width: 900px) { .closing { grid-template-columns: 1fr; } }
+
+  /* Footer */
+  .site-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+    margin-top: var(--section);
+    padding-block: 28px 40px;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+    color: var(--ink-2);
+  }
+  .site-foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .site-foot a { text-decoration: none; }
+  .site-foot .legal { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: .9375rem; }
+  .site-foot .legal a { text-decoration: underline; text-underline-offset: 3px; }
+  .site-foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Deliverables list */
+  .gets { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .gets li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .gets strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+  .gets span { display: block; margin-top: 4px; color: var(--ink-2); }
+  .split-body .actions { margin-top: 24px; }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="81b0eff4-c27b-486d-beba-0f5c3e738f34" data-domains="proficia.nl"></script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="site-head wrap">
+  <a class="brand" href="https://proficia.nl/">
+    <svg viewBox="0 0 112 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0e9f74"/></linearGradient></defs><polygon points="27,22 111,1 86,41 0,63" fill="url(#lg)"/></svg>
+    Proficia
+  </a>
+  <nav class="site-nav" aria-label="Op deze pagina">
+    <a href="#stappen">Stappen</a>
+    <a href="#resultaat">Wat je krijgt</a>
+  </nav>
+  <a class="lang-switch" href="en.html" hreflang="en" lang="en">English</a>
+  <a class="btn btn-small" href="https://proficia.nl/over.html#contact" data-umami-event="Scan: introductie (kop)">Plan een introductiegesprek</a>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">
+        <span>Weten waar AI loont.</span>
+        <span>Met cijfers, binnen drie weken.</span>
+      </h1>
+      <p class="lead">Iedereen ziet de kansen van AI. De vraag is waar je begint en wat het oplevert. In de AI Readiness Scan brengen we je organisatie in kaart en rekenen we de kansen door, zodat je weet welke investering de moeite waard is.</p>
+      <div class="actions">
+        <a class="btn" href="https://proficia.nl/over.html#contact" data-umami-event="Scan: introductie (hero)">Plan een introductiegesprek</a>
+        <a class="link" href="#stappen">Bekijk de stappen</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Doorlooptijd</dt><dd>Binnen 3 weken</dd></div>
+        <div><dt>Resultaat</dt><dd>Rapport met businesscases</dd></div>
+        <div><dt>Prijs</dt><dd>Vast, vooraf afgesproken</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <p>Uit het adviesrapport</p>
+        <span class="tag">Voorbeeld</span>
+      </div>
+      <h2 id="sheet-title">Kansen op volgorde</h2>
+      <ol>
+        <li>
+          <span class="rank" aria-hidden="true">1</span>
+          <div>
+            <h3>Inkoopfacturen automatisch verwerken</h3>
+            <dl>
+              <div><dt>Tijdwinst</dt><dd>12 uur per week</dd></div>
+              <div><dt>Terugverdientijd</dt><dd>5 maanden</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li>
+          <span class="rank" aria-hidden="true">2</span>
+          <div>
+            <h3>Orders uit e-mail overnemen in het systeem</h3>
+            <dl>
+              <div><dt>Tijdwinst</dt><dd>8 uur per week</dd></div>
+              <div><dt>Terugverdientijd</dt><dd>7 maanden</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li>
+          <span class="rank" aria-hidden="true">3</span>
+          <div>
+            <h3>Wekelijkse rapportage automatisch opstellen</h3>
+            <dl>
+              <div><dt>Tijdwinst</dt><dd>3 uur per week</dd></div>
+              <div><dt>Terugverdientijd</dt><dd>4 maanden</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+      <figcaption class="sheet-foot fine">Voorbeeld met fictieve cijfers. In je eigen rapport staan per kans ook de besparing en de investering.</figcaption>
+    </figure>
+  </section>
+
+  <section id="stappen" class="wrap section" aria-labelledby="steps-title">
+    <div class="section-head">
+      <h2 id="steps-title" class="big">Vijf stappen, binnen drie weken</h2>
+      <p>We beginnen bij het bedrijf, niet bij de techniek. Elke stap bouwt voort op de vorige.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Intake met de directie</h3>
+        <p>Hoe verdient het bedrijf zijn geld, wat zijn de doelen en waar zit de druk?</p>
+      </li>
+      <li>
+        <h3>Processen in kaart</h3>
+        <p>We lopen de belangrijkste processen door met de mensen die het werk doen.</p>
+      </li>
+      <li>
+        <h3>Systemen, data en AI-gebruik</h3>
+        <p>Welke systemen en data zijn er, en wat gebruiken medewerkers nu al?</p>
+      </li>
+      <li>
+        <h3>Kansen doorrekenen</h3>
+        <p>Per kans een businesscase, en een volgorde: wat eerst, wat later, wat niet.</p>
+      </li>
+      <li>
+        <h3>Rapport en bespreking</h3>
+        <p>Het adviesrapport met stappenplan, toegelicht aan de directie.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="why-title">
+    <h2 id="why-title">Niet alleen wat kan, ook wat loont</h2>
+    <div class="split-body">
+      <p class="lead">Het gesprek over AI begint vaak bij de technologie. Wij beginnen bij de bedrijfsvoering: waar gaat nu de meeste tijd verloren, en wat is het waard om dat op te lossen?</p>
+      <p>Daarom staat er bij elke kans een businesscase. Je ziet wat het oplevert en wat het kost, en ook welke kansen je beter kunt laten liggen. Zo neem je een besluit op cijfers en niet op gevoel.</p>
+    </div>
+  </section>
+
+  <section id="resultaat" class="wrap section split" aria-labelledby="gets-title">
+    <h2 id="gets-title">Wat je krijgt</h2>
+    <div class="split-body">
+      <ul class="gets">
+        <li><strong>Een adviesrapport</strong><span>Organisatie, processen, systemen, data en huidig AI-gebruik op een rij.</span></li>
+        <li><strong>Een businesscase per kans</strong><span>Verwachte tijdwinst, mogelijke besparing, benodigde investering en terugverdientijd.</span></li>
+        <li><strong>Een stappenplan</strong><span>De kansen op volgorde: wat je eerst oppakt en wat kan wachten.</span></li>
+        <li><strong>Een bespreking met de directie</strong><span>We lichten het rapport toe en je weet wat de volgende stap is.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="next-title">
+    <h2 id="next-title">En daarna?</h2>
+    <div class="split-body">
+      <p class="lead">Het blijft niet bij een rapport. Als je verder wilt, begeleiden we ook de invoering, tot het in de dagelijkse praktijk werkt.</p>
+      <p>Je werkt rechtstreeks met de mensen die de oplossingen bouwen. We denken daarnaast mee over de lange termijn: welke keuzes in systemen, data en mensen maak je nu, zodat AI over een paar jaar nog steeds voor je werkt.</p>
+    </div>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="who-title">
+    <h2 id="who-title">Uit de praktijk, voor de praktijk</h2>
+    <div class="split-body">
+      <p class="lead">Onze achtergrond ligt in transport, supply chain en software, in functies van operatie tot directie.</p>
+      <p>We spreken de taal van de werkvloer en van de bestuurskamer. Daarom kijken we niet alleen naar wat technisch kan, maar naar wat in jouw bedrijf werkt.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="closing">
+      <div>
+        <h2>Weten waar AI bij jullie loont?</h2>
+        <p class="closing-text">We beginnen met een introductiegesprek. Gratis en vrijblijvend. Daarna weet je wat de scan voor jouw bedrijf inhoudt en wat hij kost.</p>
+        <div class="actions">
+          <a class="btn" href="https://proficia.nl/over.html#contact" data-umami-event="Scan: introductie (slot)">Plan een introductiegesprek</a>
+        </div>
+      </div>
+      <div class="aside">
+        <p><strong>Eerst zelf een indruk?</strong></p>
+        <p>De gratis AI-quickscan laat in acht vragen zien waar je organisatie nu staat.</p>
+        <p><a class="link" href="https://proficia.nl/quickscan.html" data-umami-event="Scan: naar quickscan">Doe de AI-quickscan</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="site-foot">
+    <a class="brand" href="https://proficia.nl/">
+      <svg viewBox="0 0 112 64" aria-hidden="true"><polygon points="27,22 111,1 86,41 0,63" fill="#10b981"/></svg>
+      Proficia
+    </a>
+    <nav aria-label="Meer over Proficia">
+      <a href="https://proficia.nl/diensten.html">Diensten</a>
+      <a href="https://proficia.nl/aanpak.html">Aanpak</a>
+      <a href="https://proficia.nl/ai-training/">Training</a>
+      <a href="https://proficia.nl/quickscan.html">AI-quickscan</a>
+      <a href="https://proficia.nl/over.html">Over</a>
+      <a href="https://proficia.nl/over.html#contact">Contact</a>
+    </nav>
+    <p class="legal"><span>© 2026 Proficia · Erik van Setten · Ede</span><span>KvK 42189233 · btw NL005570911B10 · <a href="/privacy.html">Privacy</a></span></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const rows = [...document.querySelectorAll(".sheet li")];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    rows.forEach((r) => r.classList.add("on"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    rows.forEach((r, i) => setTimeout(() => r.classList.add("on"), 350 + i * 650));
+  }, { threshold: 0.35 });
+  io.observe(document.querySelector(".sheet"));
+})();
+</script>
+</body>
+</html>
